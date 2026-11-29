@@ -6,7 +6,6 @@ import type { FormEvent, ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { AppSnapshot } from "@/domain/app";
 import type { AppCommand } from "@/domain/commands";
-import { exerciseCatalog } from "@/domain/exercise-catalog";
 import { currencyName, currencyUnit, formatMoney, normalizeCurrencyCode } from "@/domain/currencies";
 import { instantToZonedLocal, parseMinor, zonedLocalToInstant } from "@/domain/math";
 import { totalInBaseMinor } from "@/domain/balance";
@@ -14,7 +13,7 @@ import { ACTIVITY_LEVELS, GOALS, MIN_WEEKLY_WEIGH_INS, profileSchema, suggestTar
 import type { NutritionProfile } from "@/domain/nutrition";
 import { APP_VERSION, releasesSince } from "@/domain/release";
 import { plural } from "@/domain/plural";
-import { ExerciseGuide } from "./exercise-guide";
+import { ExerciseGuide, useExerciseEntries } from "./exercise-guide";
 import type { ExerciseSet, FinanceDebt, FinancePlan, FoodLogEntry, MacroValues, MoneyAccount, MoneyEntry } from "@/domain/types";
 import { CurrencyPicker } from "@/components/finance/currency-picker";
 import { useMotionVariants } from "@/components/motion/motion-system";
@@ -201,7 +200,8 @@ export function EditorDialog({ editor, snapshot, pending, error, onClose: closeN
   const [suggestedTarget, setSuggestedTarget] = useState<MacroValues | null>(null);
   const [targetRevision, setTargetRevision] = useState(0);
   const [exerciseMode, setExerciseMode] = useState<"catalog" | "custom">("catalog");
-  const [selectedCatalogId, setSelectedCatalogId] = useState(exerciseCatalog[0]?.id ?? "");
+  const catalogEntries = useExerciseEntries();
+  const [selectedCatalogId, setSelectedCatalogId] = useState("barbell-squat");
   const [selectedReplacementId, setSelectedReplacementId] = useState<string | null>(null);
   const [debtDirection, setDebtDirection] = useState<"i_owe" | "owed_to_me">("i_owe");
   const [foodPrefill, setFoodPrefill] = useState<AppSnapshot["templates"][number] | null>(null);
@@ -986,7 +986,7 @@ export function EditorDialog({ editor, snapshot, pending, error, onClose: closeN
 
   function renderExerciseForm(dayId: string, dayExerciseId?: string) {
     const replacing = dayExerciseId ? snapshot.gym.program.find((day) => day.id === dayId)?.exercises.find((exercise) => exercise.id === dayExerciseId) : null;
-    const selectedCatalog = exerciseCatalog.find((entry) => entry.id === selectedCatalogId) ?? null;
+    const selectedCatalog = catalogEntries.find((entry) => entry.id === selectedCatalogId) ?? null;
     return (
       <>
         {!replacing && <><hr /><h3>Добавить упражнение</h3></>}
@@ -1014,7 +1014,7 @@ export function EditorDialog({ editor, snapshot, pending, error, onClose: closeN
           };
         }, true)}>
           {exerciseMode === "catalog" ? (
-            <ExerciseGuide entries={exerciseCatalog} selectedId={selectedCatalogId} onSelect={setSelectedCatalogId} />
+            <ExerciseGuide entries={catalogEntries} selectedId={selectedCatalogId} onSelect={setSelectedCatalogId} />
           ) : (
             <>
               <TextField label="Название упражнения" name="name" maxLength={300} required placeholder="Например, тяга гантели одной рукой" />
