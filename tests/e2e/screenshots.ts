@@ -317,7 +317,16 @@ async function main() {
   // Gym day page (a page, not a sheet).
   await openAs(users.main, /Сегодня/);
   await wait(600);
-  if ((await openTab("Зал")) && (await wait(1100), await clickText("Верх тела"))) { await wait(600); await shot("27-gym-day"); } else skip("27-gym-day", "нет дня «Верх тела»");
+  if ((await openTab("Зал")) && (await wait(1100), await clickText("Верх тела"))) {
+    await wait(600); await shot("27-gym-day");
+    // The exercise picker: the catalog with muscle icons; a viewport shot, because the sheet scrolls inside
+    if (await clickText("Добавить упражнение")) {
+      await wait(1500); await shot("28-exercise-picker", false);
+      // another group from the library: the filter is a native select
+      const switched = await evaluate<boolean>(`(() => { const select = document.querySelector('[aria-label="Каталог упражнений"] select'); if (!select) return false; const set = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set; set.call(select, "Корпус"); select.dispatchEvent(new Event("change", { bubbles: true })); return true; })()`);
+      if (switched) { await wait(800); await shot("29-exercise-picker-core", false); } else skip("29-exercise-picker-core", "нет списка разделов");
+    } else skip("28-exercise-picker", "нет кнопки «Добавить упражнение»");
+  } else skip("27-gym-day", "нет дня «Верх тела»");
 
   if (await openAs(users.news, /Что нового/)) { await shot("33-whats-new", false); } else skip("33-whats-new", "шторка «Что нового» не появилась");
 
