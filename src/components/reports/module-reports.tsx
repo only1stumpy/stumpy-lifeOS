@@ -8,6 +8,7 @@ import { formatMoney } from "@/domain/currencies";
 import type { AppReports } from "@/domain/app";
 import type { ModuleKey } from "@/domain/types";
 import { motionSpring, useMotionVariants } from "@/components/motion/motion-system";
+import { IncomeVsExpenses, MonthSpending } from "./finance-month-charts";
 import styles from "./module-reports.module.css";
 
 type ModuleReportsProps = { reports: AppReports; section: ModuleKey; /** The base currency that report amounts are expressed in. */ currency: string };
@@ -305,8 +306,16 @@ function FinanceReports({ reports, currency }: { reports: AppReports; currency: 
         </div>
         <p className={`${styles.comparisonNote} ${difference > 0 ? styles.negative : difference < 0 ? styles.positive : ""}`}>{expenseComparison(currency, current, previous, reports.monthComparison.previousPeriodEnd)}</p>
       </section>
+      <section className={styles.reportSurface} aria-labelledby="lifeos-month-spending-title">
+        <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>По категориям</p><h2 id="lifeos-month-spending-title">Траты за месяц</h2></div></div>
+        <MonthSpending months={reports.financeMonths} currency={currency} />
+      </section>
+      <section className={styles.reportSurface} aria-labelledby="lifeos-income-expense-title">
+        <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Шесть месяцев</p><h2 id="lifeos-income-expense-title">Доходы и расходы</h2></div></div>
+        <IncomeVsExpenses months={reports.financeMonths} currency={currency} />
+      </section>
       <section className={styles.reportSurface} aria-labelledby="lifeos-expense-categories-title">
-        <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Текущий месяц</p><h2 id="lifeos-expense-categories-title">По категориям</h2></div>{categoriesTotal > 0 && <span className={styles.periodLabel}>{moneyLabel(currency, categoriesTotal)}</span>}</div>
+        <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Текущий месяц</p><h2 id="lifeos-expense-categories-title">Категории подробнее</h2></div>{categoriesTotal > 0 && <span className={styles.periodLabel}>{moneyLabel(currency, categoriesTotal)}</span>}</div>
         <ExpenseCategoryRows categories={reports.expenseCategories} currency={currency} />
       </section>
       <section className={styles.reportSurface} aria-labelledby="lifeos-purchases-title">

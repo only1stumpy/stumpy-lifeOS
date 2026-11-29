@@ -7,6 +7,8 @@ export type AppReports = {
   nutritionDays: (MacroValues & { date: string; entryCount: number })[];
   expenseDays: { date: string; amountMinor: number }[];
   expenseCategories: { name: string; amountMinor: number }[];
+  /** Last 12 months, oldest first, in the base currency: expenses by category and total income. */
+  financeMonths: { month: string; expenseMinor: number; incomeMinor: number; categories: { name: string; amountMinor: number }[] }[];
   monthComparison: { currentMinor: number; previousMinor: number; previousPeriodEnd: string };
   repeatPurchases: { name: string; count: number; amountMinor: number }[];
   largestPurchases: { name: string; amountMinor: number; occurredAt: string }[];
