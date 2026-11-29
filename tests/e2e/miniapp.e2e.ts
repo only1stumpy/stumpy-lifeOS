@@ -248,10 +248,10 @@ test("персонализация: четыре экрана, сохранен�
   await back();
 
   await open("Время и часовой пояс");
-  await evaluate(`(() => { const select = document.querySelector("select"); select.value = "UTC"; select.dispatchEvent(new Event("change", { bubbles: true })); })()`);
+  await evaluate(`(() => { const select = document.querySelector("select"); select.value = "Asia/Tokyo"; select.dispatchEvent(new Event("change", { bubbles: true })); })()`);
   await until("пояс изменён", () => evaluate<boolean>(`document.querySelector('[class*="saveBar"]')?.getAttribute("data-open") === "true"`));
   await save();
-  assert.equal((await snapshotOf(testUser)).settings.timeZone, "UTC");
+  assert.equal((await snapshotOf(testUser)).settings.timeZone, "Asia/Tokyo");
   assert.equal((await snapshotOf(testUser)).settings.notifications.dailySummary, true);
   await back();
 
