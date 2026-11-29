@@ -170,4 +170,31 @@ test("чужой Telegram ID не может подтвердить чужой �
   const [still] = await db.select().from(schema.captureDrafts).where(eq(schema.captureDrafts.id, money.id));
   assert.equal(still?.status, "pending");
 });
+
+test("«занял юре 100р до 10 декабря»: черновик долга без ИИ, «Записать» создаёт долг со сроком, расхода нет", async () => {
+  const tg = newTelegramId();
+  await harness.onboard(tg);
+  const owner = await ownerOf(db, tg);
+  harness.clearCalls();
+  // 28 ноября: дата без года должна стать 10 декабря этого же года
+  await harness.deliver(tg, harness.messageUpdate(tg, "занял юре 100р до 10 декабря", Math.floor(new Date("2026-11-28T12:00:00Z").getTime() / 1000)));
+  assert.equal(harness.aiAnalysisCalls().length, 0, "долг разбирается без ИИ");
+
+  const drafts = await draftsOf(owner.id);
+  assert.equal(drafts.length, 1);
+  assert.equal(drafts[0]?.kind, "debt");
+  const message = harness.callsTo("sendMessage").find((call) => String(call.payload.text).startsWith("Проверь, пожалуйста"));
+  assert.ok(message, "бот показал черновик");
+  assert.deepEqual(keyboardLabels(message.payload).map((button) => button.text), ["Записать", "Исправить", "Отменить"]);
+  assert.match(String(message.payload.text), /юре/);
+  assert.match(String(message.payload.text), /Срок: 2026-12-10/);
+  assert.doesNotMatch(String(message.payload.text), /Расход/);
+
+  await harness.deliver(tg, harness.callbackUpdate(tg, `confirm:${drafts[0]!.id}`));
+  const debts = await db.select().from(schema.financeDebts).where(eq(schema.financeDebts.ownerId, owner.id));
+  assert.equal(debts.length, 1);
+  assert.equal(debts[0]?.direction, "owed_to_me");
+  assert.equal(debts[0]?.dueOn, "2026-12-10");
+  assert.equal(Number(debts[0]?.originalAmount), 100);
+});
 });
