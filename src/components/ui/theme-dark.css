@@ -3,7 +3,7 @@
  * Switched by data-theme="dark" on <html> (see src/components/theme/theme.ts); light stays the approved reference.
  *
  * The accent stays burgundy in both themes. On dark, fills are a deeper burgundy with light text,
- * while text, links and icons use a clean burgundy #b8405f (contrast about 4:1 on the dark paper, agreed with the owner).
+ * while text, links and icons use a wine burgundy #a52e3f (contrast about 2.7:1 on the dark paper, variant B agreed with the owner).
  */
 :root {
   /* Accent as a fill (buttons, selected chips, checks, progress): the same burgundy as the text accent in light */
@@ -26,13 +26,13 @@
   --ui-color-paper: #161014;
   --ui-color-ink: #f3e9ed;
   --ui-color-ink-soft: #b9a9b1;
-  --ui-color-accent: #b8405f;
-  --ui-color-accent-pressed: #cc4f72;
-  --ui-color-accent-ring: #cc4f72;
-  --ui-color-accent-tint: #b8405f33;
-  --ui-color-accent-border: #b8405f80;
-  --ui-color-accent-fill: #8a2e4f;
-  --ui-color-accent-fill-pressed: #75264a;
+  --ui-color-accent: #a52e3f;
+  --ui-color-accent-pressed: #bd3a4c;
+  --ui-color-accent-ring: #bd3a4c;
+  --ui-color-accent-tint: #a52e3f33;
+  --ui-color-accent-border: #a52e3f80;
+  --ui-color-accent-fill: #7d2233;
+  --ui-color-accent-fill-pressed: #6a1c2b;
   --ui-color-on-accent: #fff1f5;
   --ui-color-danger: #ff8f86;
   --ui-color-danger-border: #ff8f8666;
@@ -54,11 +54,11 @@
   --ui-glass-rim: rgba(255, 255, 255, 0.16);
   --ui-glass-rim-top: rgba(255, 255, 255, 0.3);
 
-  --slice-0: #b8405f;
-  --slice-1: #7b2a44;
-  --slice-2: #b8586f;
+  --slice-0: #a52e3f;
+  --slice-1: #7d2233;
+  --slice-2: #c0505f;
   --slice-3: #a28a5b;
   --slice-4: #cfb27a;
   --slice-5: #75685d;
-  --guide-soft: #8f4560;
+  --guide-soft: #8f3a46;
 }
