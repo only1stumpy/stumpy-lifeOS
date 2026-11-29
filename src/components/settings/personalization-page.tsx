@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { Button, Checkbox, Radio, Select, TextField } from "@/components/ui";
 import { setLightPreference, useLightMode, useLightPreference, type LightPreference } from "@/components/glass/light-mode";
+import { setThemePreference, useResolvedTheme, useThemePreference, type ThemePreference } from "@/components/theme/theme";
 import type { AppSnapshot } from "@/domain/app";
 import type { AppCommand } from "@/domain/commands";
 import { ALL_FEATURES, ALL_MODULES, LIFE_FEATURES, LIFE_MODULES, type LifeFeature, type LifeModule } from "@/domain/modules";
@@ -16,7 +17,7 @@ const SECTIONS: { page: Exclude<PersonalizationSection, "menu">; title: string; 
   { page: "modules", title: "Разделы и функции", description: "Что видно в приложении и доступно боту." },
   { page: "notifications", title: "Уведомления и сводки", description: "Сводки, напоминания и время отправки." },
   { page: "time", title: "Время и часовой пояс", description: "Локальное время записей и отчётов." },
-  { page: "appearance", title: "Оформление", description: "Лёгкое оформление на этом устройстве." },
+  { page: "appearance", title: "Оформление", description: "Тема и лёгкое оформление на этом устройстве." },
 ];
 
 export function PersonalizationPage({ snapshot, pending, onSave, navigationRef }: {
@@ -172,7 +173,7 @@ export function PersonalizationPage({ snapshot, pending, onSave, navigationRef }
       </section>
       )}
 
-      {section === "appearance" && <LightModeSection />}
+      {section === "appearance" && <><ThemeSection /><LightModeSection /></>}
       </>}
 
       {/* The bar is a portal: ancestors animated by framer-motion carry a transform, which would make them the containing block of position: fixed. */}
@@ -184,6 +185,27 @@ export function PersonalizationPage({ snapshot, pending, onSave, navigationRef }
       </div>
         , document.body) : null}
     </div>
+  );
+}
+
+const THEME_OPTIONS: { value: ThemePreference; label: string; description: string }[] = [
+  { value: "auto", label: "Авто", description: "Как в Telegram: тёмная, когда тёмная тема в самом Telegram." },
+  { value: "light", label: "Светлая", description: "Всегда светлое оформление." },
+  { value: "dark", label: "Тёмная", description: "Всегда тёмное оформление." },
+];
+
+/** Applies at once and is kept on this device only, like the light look below. */
+function ThemeSection() {
+  const preference = useThemePreference();
+  const resolved = useResolvedTheme();
+  return (
+    <section className={styles.section} role="radiogroup" aria-labelledby="theme-heading">
+      <h2 id="theme-heading">Тема</h2>
+      <p className={styles.hint}>Настройка хранится только на этом устройстве. Сейчас: {resolved === "dark" ? "тёмная тема" : "светлая тема"}.</p>
+      {THEME_OPTIONS.map((option) => (
+        <Radio key={option.value} name="theme" checked={preference === option.value} onChange={() => setThemePreference(option.value)} label={<strong>{option.label}</strong>} description={option.description} />
+      ))}
+    </section>
   );
 }
 

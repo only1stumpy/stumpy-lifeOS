@@ -10,9 +10,9 @@
   gap: 4px;
   width: 100%;
   padding: 18px 20px;
-  border: 1px solid #a5899538;
+  border: 1px solid var(--c-165-137-149-a022-ln);
   border-radius: 22px;
-  background: rgba(255, 255, 255, 0.5);
+  background: var(--c-255-255-255-a05);
   color: inherit;
   font: inherit;
   text-align: left;
@@ -20,7 +20,7 @@
 }
 
 .menuItem:focus-visible {
-  outline: 2px solid #742b45;
+  outline: 2px solid var(--c-742b45-ln);
   outline-offset: 2px;
 }
 
@@ -30,7 +30,7 @@
 
 .menuItem span,
 .hint {
-  color: #6d5a62;
+  color: var(--c-6d5a62-fg);
   font-size: 0.92rem;
   line-height: 1.4;
 }
@@ -45,9 +45,9 @@
   display: grid;
   gap: 10px;
   padding: 18px 18px 14px;
-  border: 1px solid #a5899538;
+  border: 1px solid var(--c-165-137-149-a022-ln);
   border-radius: 22px;
-  background: rgba(255, 255, 255, 0.5);
+  background: var(--c-255-255-255-a05);
 }
 
 .section h2 {
@@ -58,7 +58,7 @@
 .nested {
   margin-left: 18px;
   padding-left: 12px;
-  border-left: 2px solid #a5899538;
+  border-left: 2px solid var(--c-165-137-149-a022-ln);
 }
 
 .nested[data-dimmed="true"] {
@@ -82,11 +82,11 @@
 }
 
 .error {
-  color: #a1283a;
+  color: var(--c-a1283a-fg);
 }
 
 .ok {
-  color: #3d6b4f;
+  color: var(--c-3d6b4f-fg);
 }
 
 /* Save button of a settings form: slides in above the dock on the first change. */

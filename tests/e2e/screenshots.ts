@@ -36,7 +36,9 @@ function signedInitData(userId: number) {
   return fields.toString();
 }
 
+// SHOTS_THEME=dark|light takes the shots in that theme (the choice lives in localStorage of the page).
 const TELEGRAM_STUB = `(() => {
+  ${process.env.SHOTS_THEME ? `try { localStorage.setItem("lifeos:theme", "${process.env.SHOTS_THEME}"); } catch {}` : ""}
   const params = new URLSearchParams(location.hash.slice(1));
   const known = { initData: params.get("tgWebAppData") ?? "", version: "8.0", platform: "ios", colorScheme: "light", isFullscreen: false, isVersionAtLeast: () => false };
   window.Telegram = { WebApp: new Proxy(known, { get: (target, name) => (name in target ? target[name] : () => undefined) }) };

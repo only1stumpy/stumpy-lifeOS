@@ -10,12 +10,12 @@
   overflow: hidden;
   border: 0;
   background: transparent;
-  color: #35272c;
+  color: var(--c-35272c-fg);
   font-family: "Medeo Sans", Inter, system-ui, sans-serif;
 }
 
 .dialog::backdrop {
-  background: rgba(47, 30, 39, 0.32);
+  background: var(--c-47-30-39-a032);
   -webkit-backdrop-filter: blur(5px) saturate(1.12);
   backdrop-filter: blur(5px) saturate(1.12);
 }
@@ -34,20 +34,20 @@
   margin-inline: auto;
   padding: 16px 24px max(28px, var(--lifeos-inset-bottom));
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--c-255-255-255-a078-ln);
   border-bottom: 0;
   border-radius: var(--surface-radius) var(--surface-radius) 0 0;
   background:
-    radial-gradient(ellipse 78% 48% at 7% 0%, rgba(255, 255, 255, 0.83), transparent 72%),
-    radial-gradient(ellipse 56% 42% at 98% 8%, rgba(220, 194, 207, 0.28), transparent 76%),
-    linear-gradient(150deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.62) 53%, rgba(246, 237, 239, 0.66)),
-    rgba(250, 246, 245, 0.72);
+    radial-gradient(ellipse 78% 48% at 7% 0%, var(--c-255-255-255-a083), transparent 72%),
+    radial-gradient(ellipse 56% 42% at 98% 8%, var(--c-220-194-207-a028), transparent 76%),
+    linear-gradient(150deg, var(--c-255-255-255-a078), var(--c-255-255-255-a062) 53%, var(--c-246-237-239-a066)),
+    var(--c-250-246-245-a072);
   -webkit-backdrop-filter: blur(24px) saturate(1.35);
   backdrop-filter: blur(24px) saturate(1.35);
   box-shadow:
-    0 -8px 24px rgba(61, 37, 48, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(116, 43, 69, 0.06);
+    0 -8px 24px var(--c-61-37-48-a012-sh),
+    inset 0 1px 0 var(--c-255-255-255-a095),
+    inset 0 -1px 0 var(--c-116-43-69-a006-sh);
 }
 
 .sheet::after {
@@ -55,8 +55,8 @@
   z-index: -1;
   inset: 1px 1px 0;
   border: 1px solid transparent;
-  border-top-color: rgba(255, 255, 255, 0.92);
-  border-inline-color: rgba(255, 255, 255, 0.35);
+  border-top-color: var(--c-255-255-255-a092-ln);
+  border-inline-color: var(--c-255-255-255-a035-ln);
   border-bottom: 0;
   border-radius: calc(var(--surface-radius) - 1px) calc(var(--surface-radius) - 1px) 0 0;
   content: "";
@@ -74,7 +74,7 @@
 
 .eyebrow {
   margin: 0 0 8px;
-  color: #76666d;
+  color: var(--c-76666d-fg);
   font-size: 13px;
   font-weight: 650;
   letter-spacing: 0;
@@ -82,7 +82,7 @@
 
 .header h2 {
   margin: 0;
-  color: #35272c;
+  color: var(--c-35272c-fg);
   font-size: clamp(28px, 7vw, 34px);
   font-weight: 560;
   letter-spacing: -0.02em;
@@ -103,7 +103,7 @@
   overscroll-behavior: contain;
   padding: 2px 2px 6px;
   scrollbar-width: thin;
-  scrollbar-color: rgba(116, 43, 69, 0.34) transparent;
+  scrollbar-color: var(--c-116-43-69-a034) transparent;
 }
 
 .providerUsageSection,
@@ -125,7 +125,7 @@
 
 .usageSectionHeading h3 {
   margin: 0;
-  color: #35272c;
+  color: var(--c-35272c-fg);
   font-size: 19px;
   font-weight: 560;
   letter-spacing: -0.02em;
@@ -133,7 +133,7 @@
 
 .usageSectionHeading > span,
 .usageHeading > div > span {
-  color: #806f77;
+  color: var(--c-806f77-fg);
   font-size: 13px;
 }
 
@@ -144,18 +144,18 @@
 
 .usageCard {
   padding: 20px 16px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.86);
+  border: 1px solid var(--c-255-255-255-a086-ln);
   border-radius: 23px;
   background:
-    radial-gradient(ellipse 70% 70% at 0% 0%, rgba(255, 255, 255, 0.72), transparent 78%),
-    linear-gradient(145deg, rgba(255, 255, 255, 0.51), rgba(255, 255, 255, 0.24));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 4px 12px rgba(67, 42, 53, 0.045);
+    radial-gradient(ellipse 70% 70% at 0% 0%, var(--c-255-255-255-a072), transparent 78%),
+    linear-gradient(145deg, var(--c-255-255-255-a051), var(--c-255-255-255-a024));
+  box-shadow: inset 0 1px 0 var(--c-255-255-255-a088), 0 4px 12px var(--c-67-42-53-a0045-sh);
 }
 
 .usageHeading {
   align-items: flex-start;
   padding-bottom: 16px;
-  border-bottom: 1px solid rgba(116, 43, 69, 0.13);
+  border-bottom: 1px solid var(--c-116-43-69-a013-ln);
 }
 
 .usageHeading > div > span {
@@ -165,7 +165,7 @@
 
 .usageHeading h3 {
   margin: 0;
-  color: #35272c;
+  color: var(--c-35272c-fg);
   font-size: 18px;
   font-weight: 570;
 }
@@ -173,9 +173,9 @@
 .usageBadge {
   flex: 0 0 auto;
   padding: 6px 8px;
-  border: 1px solid rgba(116, 43, 69, 0.15);
+  border: 1px solid var(--c-116-43-69-a015-ln);
   border-radius: 999px;
-  color: #742b45;
+  color: var(--c-742b45-fg);
   font-size: 13px;
 }
 
@@ -195,14 +195,14 @@
 .usageModel > strong {
   display: block;
   margin-bottom: 4px;
-  color: #4b333c;
+  color: var(--c-4b333c-fg);
   font-size: 14px;
   font-weight: 570;
 }
 
 .modelId {
   display: block;
-  color: #806f77;
+  color: var(--c-806f77-fg);
   font-family: "Medeo Mono", "Medeo Sans", monospace;
   font-size: 13px;
   overflow-wrap: anywhere;
@@ -221,16 +221,16 @@
   gap: 6px;
   padding: 12px 12px;
   border-radius: 15px;
-  background: rgba(255, 255, 255, 0.37);
+  background: var(--c-255-255-255-a037);
 }
 
 .usageStats > div > span {
-  color: #806f77;
+  color: var(--c-806f77-fg);
   font-size: 13px;
 }
 
 .usageStats b {
-  color: #35272c;
+  color: var(--c-35272c-fg);
   font-family: "Medeo Mono", "Medeo Sans", monospace;
   font-size: 13px;
   font-weight: 520;
@@ -239,7 +239,7 @@
 
 .usageNote {
   margin: 12px 0 0;
-  color: #806f77;
+  color: var(--c-806f77-fg);
   font-size: 13px;
   line-height: 1.45;
 }
@@ -247,7 +247,7 @@
 .legacyQuotaSection {
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 1px solid rgba(116, 43, 69, 0.16);
+  border-top: 1px solid var(--c-116-43-69-a016-ln);
 }
 
 .modelLine {
@@ -256,12 +256,12 @@
   align-items: flex-start;
   gap: 8px;
   margin: 0 0 10px;
-  color: #76666d;
+  color: var(--c-76666d-fg);
   font-size: 13px;
 }
 
 .modelLine strong {
-  color: #35272c;
+  color: var(--c-35272c-fg);
   font-family: "Medeo Mono", "Medeo Sans", monospace;
   font-size: 14px;
   font-weight: 500;
@@ -271,7 +271,7 @@
 .message,
 .empty {
   margin: 0;
-  color: #6f6067;
+  color: var(--c-6f6067-fg);
   font-size: 14px;
   line-height: 1.55;
 }
@@ -280,12 +280,12 @@
   display: grid;
   gap: 0;
   margin-top: 20px;
-  border-top: 1px solid rgba(116, 43, 69, 0.16);
+  border-top: 1px solid var(--c-116-43-69-a016-ln);
 }
 
 .metric {
   padding: 20px 0 16px;
-  border-bottom: 1px solid rgba(116, 43, 69, 0.16);
+  border-bottom: 1px solid var(--c-116-43-69-a016-ln);
 }
 
 .metricHeading,
@@ -299,14 +299,14 @@
 
 .metricHeading h3 {
   margin: 0;
-  color: #4b333c;
+  color: var(--c-4b333c-fg);
   font-size: 15px;
   font-weight: 570;
 }
 
 .metricHeading > span,
 .footer > span {
-  color: #806f77;
+  color: var(--c-806f77-fg);
   font-size: 13px;
   text-align: right;
 }
@@ -323,13 +323,13 @@
 }
 
 .metricValues strong {
-  color: #35272c;
+  color: var(--c-35272c-fg);
   font-size: clamp(17px, 4.8vw, 21px);
   font-weight: 550;
 }
 
 .metricValues > span {
-  color: #806f77;
+  color: var(--c-806f77-fg);
   font-size: 13px;
   text-align: right;
 }
@@ -339,7 +339,7 @@
   margin-top: 12px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(90, 68, 77, 0.12);
+  background: var(--c-90-68-77-a012);
 }
 
 .track span {
@@ -347,14 +347,14 @@
   width: 100%;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #71917a, #9db5a1);
+  background: linear-gradient(90deg, var(--c-71917a), var(--c-9db5a1));
   transform-origin: left center;
 }
 
 .remaining,
 .emptyMetric {
   margin: 8px 0 0;
-  color: #6f6067;
+  color: var(--c-6f6067-fg);
   font-size: 13px;
 }
 
@@ -377,7 +377,7 @@
 
 .note {
   margin: 12px 0 0;
-  color: #806f77;
+  color: var(--c-806f77-fg);
   font-size: 13px;
   line-height: 1.45;
 }
@@ -394,7 +394,7 @@
 
 .state p {
   margin: 0 0 16px;
-  color: #6f6067;
+  color: var(--c-6f6067-fg);
   font-size: 14px;
   line-height: 1.5;
 }
@@ -413,37 +413,37 @@
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .dialog::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(47, 30, 39, 0.42); }
-  .sheet { background: rgba(249, 245, 245, 0.98); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .metric { border-color: rgba(69, 42, 54, 0.42); }
+  .dialog::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--c-47-30-39-a042); }
+  .sheet { background: var(--c-249-245-245-a098); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .metric { border-color: var(--c-69-42-54-a042-ln); }
 }
 
 @media (prefers-contrast: more) {
   .dialog::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; }
   .sheet,
-  .metric { border-color: rgba(69, 42, 54, 0.48); }
+  .metric { border-color: var(--c-69-42-54-a048-ln); }
   .message,
   .empty,
   .note,
   .remaining,
   .metricHeading > span,
-  .footer > span { color: #55454d; }
+  .footer > span { color: var(--c-55454d-fg); }
 }
 
 @supports not (backdrop-filter: blur(1px)) {
-  .dialog::backdrop { background: rgba(47, 30, 39, 0.42); }
-  .sheet { background: rgba(249, 245, 245, 0.97); }
+  .dialog::backdrop { background: var(--c-47-30-39-a042); }
+  .sheet { background: var(--c-249-245-245-a097); }
 }
 
 /* Light mode: the same opaque fallbacks as for reduced transparency (blur itself is switched off in globals.css). */
 :global(:root[data-lifeos-light="1"]) .dialog::backdrop {
-  background: rgba(47, 30, 39, 0.42);
+  background: var(--c-47-30-39-a042);
 }
 
 :global(:root[data-lifeos-light="1"]) .sheet {
-  background: rgba(249, 245, 245, 0.98);
+  background: var(--c-249-245-245-a098);
 }
 
 :global(:root[data-lifeos-light="1"]) .metric {
-  border-color: rgba(69, 42, 54, 0.42);
+  border-color: var(--c-69-42-54-a042-ln);
 }

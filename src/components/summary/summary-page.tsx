@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button, Link } from "@/components/ui";
 import { formatMoney } from "@/domain/currencies";
 import type { PeriodReport } from "@/domain/period-report";
+import { currentPaperColor } from "@/components/theme/theme";
 import styles from "./summary-page.module.css";
 
 type Period = PeriodReport["period"];
@@ -453,9 +454,9 @@ export default function SummaryPage() {
       webApp.onEvent?.("fullscreenFailed", onFullscreenChanged);
       if (supportsFullscreen) webApp.requestFullscreen?.();
       else webApp.expand?.();
-      webApp.setHeaderColor?.("#f6f2ec");
-      webApp.setBackgroundColor?.("#f6f2ec");
-      webApp.setBottomBarColor?.("#f6f2ec");
+      webApp.setHeaderColor?.(currentPaperColor());
+      webApp.setBackgroundColor?.(currentPaperColor());
+      webApp.setBottomBarColor?.(currentPaperColor());
     } catch {
       // Telegram presentation methods are best-effort; signed initData still controls access.
       try { webApp.expand?.(); } catch { /* nothing more to try */ }

@@ -1,8 +1,8 @@
 .debtsView {
-  --debt-ink: var(--ink, #35272c);
-  --debt-muted: var(--muted, #6f6067);
-  --debt-line: var(--line, rgba(96, 45, 62, 0.15));
-  --debt-wine: var(--wine, #742b45);
+  --debt-ink: var(--ink, var(--c-35272c-fg));
+  --debt-muted: var(--muted, var(--c-6f6067-fg));
+  --debt-line: var(--line, var(--c-96-45-62-a015));
+  --debt-wine: var(--wine, var(--c-742b45-fg));
   display: grid;
   min-width: 0;
   gap: 32px;
@@ -83,7 +83,7 @@
 .totalCard strong,
 .groupTotal,
 .remaining {
-  color: #754a38;
+  color: var(--c-754a38-fg);
   font-family: "Medeo Mono", "SFMono-Regular", Consolas, monospace;
   font-variant-numeric: tabular-nums;
 }
@@ -244,14 +244,14 @@
   .debtMeta,
   .groupEmpty,
   .totalCard span {
-    color: #55454d;
+    color: var(--c-55454d-fg);
   }
 
   .debtRow,
   .totals,
   .group + .group,
   .groupEmpty {
-    border-color: rgba(69, 42, 54, 0.4);
+    border-color: var(--c-69-42-54-a04-ln);
   }
 }
 

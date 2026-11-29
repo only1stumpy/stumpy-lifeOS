@@ -17,7 +17,7 @@
 .header { display: grid; gap: 10px; }
 .progress { margin: 0; color: var(--ui-color-accent); font-size: 13px; font-weight: 550; }
 .bar { height: 3px; overflow: hidden; border-radius: 2px; background: var(--ui-color-field-border); }
-.bar span { display: block; height: 100%; background: var(--ui-color-accent); transition: width 200ms ease; }
+.bar span { display: block; height: 100%; background: var(--ui-color-accent-fill); transition: width 200ms ease; }
 
 .step { display: grid; gap: 18px; }
 .step h1 { margin: 0; font-size: 28px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }

@@ -104,7 +104,7 @@
 @media (prefers-contrast: more) {
   .control {
     border-color: currentColor;
-    background-color: #fff;
+    background-color: var(--c-ffffff);
   }
 }
 

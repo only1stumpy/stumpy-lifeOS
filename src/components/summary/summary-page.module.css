@@ -5,12 +5,12 @@
   overflow-x: clip;
   padding: calc(22px + var(--lifeos-inset-top)) 16px calc(36px + var(--lifeos-inset-bottom));
   background:
-    radial-gradient(ellipse 66% 31% at 104% 4%, rgba(116, 43, 69, 0.2), transparent 72%),
-    radial-gradient(ellipse 66% 38% at -10% 28%, rgba(196, 221, 202, 0.72), transparent 72%),
-    radial-gradient(ellipse 78% 38% at 108% 72%, rgba(218, 193, 212, 0.76), transparent 72%),
-    radial-gradient(ellipse 68% 34% at 8% 96%, rgba(240, 219, 195, 0.58), transparent 72%),
-    radial-gradient(ellipse 54% 28% at 52% 48%, rgba(255, 255, 255, 0.38), transparent 76%),
-    linear-gradient(155deg, #f6f2ec 0%, #f1e9eb 58%, #f7f1ec 100%);
+    radial-gradient(ellipse 66% 31% at 104% 4%, var(--c-116-43-69-a02), transparent 72%),
+    radial-gradient(ellipse 66% 38% at -10% 28%, var(--c-196-221-202-a072), transparent 72%),
+    radial-gradient(ellipse 78% 38% at 108% 72%, var(--c-218-193-212-a076), transparent 72%),
+    radial-gradient(ellipse 68% 34% at 8% 96%, var(--c-240-219-195-a058), transparent 72%),
+    radial-gradient(ellipse 54% 28% at 52% 48%, var(--c-255-255-255-a038), transparent 76%),
+    linear-gradient(155deg, var(--c-f6f2ec) 0%, var(--c-f1e9eb) 58%, var(--c-f7f1ec) 100%);
   color: var(--ui-color-ink);
 }
 
@@ -23,10 +23,10 @@
   pointer-events: none;
   opacity: 0.52;
   background:
-    radial-gradient(ellipse 42% 22% at 78% 18%, rgba(255, 255, 255, 0.46), transparent 72%),
-    radial-gradient(ellipse 48% 28% at 16% 38%, rgba(177, 213, 185, 0.3), transparent 72%),
-    radial-gradient(ellipse 46% 24% at 92% 62%, rgba(205, 174, 201, 0.29), transparent 74%),
-    radial-gradient(ellipse 48% 26% at 26% 88%, rgba(234, 204, 176, 0.24), transparent 74%);
+    radial-gradient(ellipse 42% 22% at 78% 18%, var(--c-255-255-255-a046), transparent 72%),
+    radial-gradient(ellipse 48% 28% at 16% 38%, var(--c-177-213-185-a03), transparent 72%),
+    radial-gradient(ellipse 46% 24% at 92% 62%, var(--c-205-174-201-a029), transparent 74%),
+    radial-gradient(ellipse 48% 26% at 26% 88%, var(--c-234-204-176-a024), transparent 74%);
 }
 
 /* Full screen: Telegram draws its own controls over the top edge. */
@@ -85,8 +85,8 @@
   padding: 6px;
   border: 1px solid var(--ui-glass-rim);
   border-radius: var(--ui-radius-panel);
-  background: rgba(255, 255, 255, 0.32);
-  box-shadow: 0 8px 24px rgba(76, 48, 59, 0.045), inset 0 1px 0 var(--ui-glass-rim-top);
+  background: var(--c-255-255-255-a032);
+  box-shadow: 0 8px 24px var(--c-76-48-59-a0045-sh), inset 0 1px 0 var(--ui-glass-rim-top);
   backdrop-filter: blur(12px) saturate(1.2);
   -webkit-backdrop-filter: blur(12px) saturate(1.2);
 }
@@ -161,33 +161,33 @@
 .deniedSurface,
 .errorSurface,
 .invalidSurface {
-  --surface-caustic: rgba(116, 43, 69, 0.07);
+  --surface-caustic: var(--c-116-43-69-a007);
   position: relative;
   isolation: isolate;
   min-width: 0;
   overflow: hidden;
   padding: 22px 20px;
-  border: 1px solid rgba(255, 255, 255, 0.68);
+  border: 1px solid var(--c-255-255-255-a068-ln);
   border-radius: 28px;
   background:
-    radial-gradient(ellipse at 16% 0%, rgba(255, 255, 255, 0.42), transparent 46%),
+    radial-gradient(ellipse at 16% 0%, var(--c-255-255-255-a042), transparent 46%),
     radial-gradient(ellipse at 96% 92%, var(--surface-caustic), transparent 56%),
-    linear-gradient(142deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.12) 52%, rgba(255, 255, 255, 0.26)),
-    rgba(255, 255, 255, 0.2);
+    linear-gradient(142deg, var(--c-255-255-255-a034), var(--c-255-255-255-a012) 52%, var(--c-255-255-255-a026)),
+    var(--c-255-255-255-a02);
   -webkit-backdrop-filter: blur(9px) saturate(1.3);
   backdrop-filter: blur(9px) saturate(1.3);
   box-shadow:
-    0 20px 48px rgba(66, 31, 46, 0.11),
-    inset 0 1px 0 rgba(255, 255, 255, 0.86),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
-    inset 0 -1px 0 rgba(87, 37, 55, 0.07);
+    0 20px 48px var(--c-66-31-46-a011-sh),
+    inset 0 1px 0 var(--c-255-255-255-a086),
+    inset 0 0 0 1px var(--c-255-255-255-a018),
+    inset 0 -1px 0 var(--c-87-37-55-a007-sh);
 }
 
-.section[data-module="nutrition"] { --surface-caustic: rgba(102, 131, 109, 0.16); }
-.section[data-module="weight"] { --surface-caustic: rgba(102, 131, 109, 0.12); }
-.section[data-module="finance"] { --surface-caustic: rgba(169, 103, 67, 0.15); }
-.section[data-module="gym"] { --surface-caustic: rgba(107, 102, 132, 0.16); }
-.section[data-module="advice"] { --surface-caustic: rgba(116, 43, 69, 0.11); }
+.section[data-module="nutrition"] { --surface-caustic: var(--c-102-131-109-a016); }
+.section[data-module="weight"] { --surface-caustic: var(--c-102-131-109-a012); }
+.section[data-module="finance"] { --surface-caustic: var(--c-169-103-67-a015); }
+.section[data-module="gym"] { --surface-caustic: var(--c-107-102-132-a016); }
+.section[data-module="advice"] { --surface-caustic: var(--c-116-43-69-a011); }
 
 .sectionHeading {
   display: flex;
@@ -258,7 +258,7 @@
 .emptyNote,
 .chartEmpty {
   margin: 12px 0 0;
-  color: #76666d;
+  color: var(--c-76666d-fg);
   font-size: 0.86rem;
   line-height: 1.5;
 }
@@ -299,7 +299,7 @@
 .macroValue small {
   display: block;
   margin-top: 3px;
-  color: #76666d;
+  color: var(--c-76666d-fg);
   font-size: 0.69rem;
   line-height: 1.35;
 }
@@ -322,13 +322,13 @@
 }
 
 .chartLabel {
-  fill: #76666d;
+  fill: var(--c-76666d-fg);
   font-family: "Medeo Sans", sans-serif;
   font-size: 12px;
 }
 
 .bar {
-  fill: #8c5369;
+  fill: var(--c-8c5369-fg);
 }
 
 .line {
@@ -341,7 +341,7 @@
 
 .point {
   fill: var(--ui-color-accent);
-  stroke: #fff;
+  stroke: var(--c-ffffff-fg);
   stroke-width: 2;
 }
 
@@ -374,7 +374,7 @@
 }
 
 .weightArrow {
-  color: #a58995;
+  color: var(--c-a58995-fg);
   font-size: 1.1rem;
 }
 
@@ -414,7 +414,7 @@
 
 .moneyList h3 {
   margin: 0 0 9px;
-  color: #76666d;
+  color: var(--c-76666d-fg);
   font-size: 0.8rem;
   font-weight: 550;
 }
@@ -497,14 +497,14 @@
 
 .inlineError {
   margin: 0;
-  color: #8b3038;
+  color: var(--c-8b3038-fg);
   font-size: 0.88rem;
   line-height: 1.5;
 }
 
 .emptyReport {
   margin: 0;
-  color: #76666d;
+  color: var(--c-76666d-fg);
   line-height: 1.5;
 }
 
@@ -550,7 +550,7 @@
 .loadingLine,
 .loadingBlock {
   border-radius: 12px;
-  background: linear-gradient(100deg, rgba(116, 43, 69, 0.07), rgba(255, 255, 255, 0.36), rgba(116, 43, 69, 0.07));
+  background: linear-gradient(100deg, var(--c-116-43-69-a007), var(--c-255-255-255-a036), var(--c-116-43-69-a007));
   background-size: 220% 100%;
   animation: loading-shimmer 1.6s ease-in-out infinite;
 }
@@ -573,7 +573,7 @@
 
 .loadingText {
   margin: 14px 0 0;
-  color: #76666d;
+  color: var(--c-76666d-fg);
   font-size: 0.84rem;
 }
 
@@ -634,7 +634,7 @@
 
 @media (prefers-reduced-transparency: reduce) {
   .periodNav {
-    background: #f8f5f1;
+    background: var(--c-f8f5f1);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
@@ -642,8 +642,8 @@
 
 @media (prefers-contrast: more) {
   .periodNav {
-    border-color: #6a4655;
-    background: #fffdfa;
+    border-color: var(--c-6a4655-ln);
+    background: var(--c-fffdfa);
   }
 
   .sectionMeta,
@@ -654,12 +654,12 @@
   .emptyNote,
   .chartEmpty,
   .chartLabel {
-    color: #50323f;
+    color: var(--c-50323f-fg);
   }
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .periodNav {
-    background-color: rgba(255, 253, 250, 0.94);
+    background-color: var(--c-255-253-250-a094);
   }
 }

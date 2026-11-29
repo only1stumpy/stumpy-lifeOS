@@ -33,7 +33,7 @@
   padding: var(--ui-space-5);
   border: 1px solid var(--ui-glass-rim);
   border-radius: var(--ui-radius-surface);
-  background: rgba(255, 255, 255, 0.4);
+  background: var(--c-255-255-255-a04);
 }
 
 .heading {

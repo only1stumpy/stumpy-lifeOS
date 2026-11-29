@@ -139,7 +139,7 @@ function LineChart({ title, points, formatValue, accent }: { title: string; poin
         })}
         {segments.map((pointsInSegment, index) => pointsInSegment.length > 1 ? <polyline key={index} points={pointsInSegment.map((point) => `${point.x},${point.y}`).join(" ")} fill="none" stroke={accent} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /> : null)}
         {chartPoints.map((point, index) => point.value === null ? null : (
-          <circle key={`${point.date}-${index}`} cx={point.x} cy={point.y ?? 0} r="3.5" fill={accent} stroke="rgba(255,255,255,.96)" strokeWidth="1.5">
+          <circle key={`${point.date}-${index}`} cx={point.x} cy={point.y ?? 0} r="3.5" fill={accent} stroke="var(--ui-color-paper)" strokeWidth="1.5">
             <title>{`${dayLabel(point.date, { day: "numeric", month: "long", year: "numeric" })}: ${formatValue(point.value!)} · ${point.detail}`}</title>
           </circle>
         ))}

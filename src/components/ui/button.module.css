@@ -41,8 +41,8 @@
 }
 
 .root[data-variant="primary"] {
-  border-color: var(--ui-color-accent);
-  background: var(--ui-color-accent);
+  border-color: var(--ui-color-accent-fill);
+  background: var(--ui-color-accent-fill);
   box-shadow: var(--ui-shadow-button);
   color: var(--ui-color-on-accent);
 }
@@ -75,7 +75,7 @@
 }
 
 .root[data-variant="primary"]:active:not(:disabled) {
-  background: var(--ui-color-accent-pressed);
+  background: var(--ui-color-accent-fill-pressed);
 }
 
 .root[data-variant="danger"]:active:not(:disabled) {
@@ -158,7 +158,7 @@
   }
 
   .root[data-variant="secondary"] {
-    background: #fff;
+    background: var(--c-ffffff);
   }
 }
 
