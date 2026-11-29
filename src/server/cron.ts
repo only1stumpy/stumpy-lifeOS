@@ -27,9 +27,9 @@ import { normalizeModules, resolveFeatures } from "@/domain/modules";
 
 /** The route's `maxDuration` is 60 s; the work below must finish inside it with a margin. */
 export const CRON_DEADLINE_MS = 57_000;
-/** Reminders and summaries first, with their own budget, so that slow retries never starve them. */
-const OWNERS_BUDGET_MS = 10_000;
-const OWNER_BATCH_SIZE = 3;
+/** Reminders and summaries first, with their own budget, so that slow retries never starve them. Owners of one time zone fall into the same summary window and each summary loads the whole journal, so the budget has to cover a few dozen of them. */
+const OWNERS_BUDGET_MS = 35_000;
+const OWNER_BATCH_SIZE = 5;
 /** Retried updates may call the AI chain, so there are only a couple per call. */
 const RETRY_UPDATES_PER_RUN = 2;
 const DEFAULT_SUMMARY_WINDOW_MINUTES = 30;
