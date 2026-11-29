@@ -29,9 +29,10 @@ const backupTables = [
   { key: "recurringPayments", table: schema.recurringPayments, ownerProperty: "ownerId" },
   { key: "nutritionDrafts", table: schema.nutritionDrafts, ownerProperty: "ownerId" },
   { key: "moneyDrafts", table: schema.moneyDrafts, ownerProperty: "ownerId" },
+  // Debts go before entries: an entry that opened a debt carries debt_id (foreign key); repayments follow both.
+  { key: "financeDebts", table: schema.financeDebts, ownerProperty: "ownerId" },
   { key: "financeEntries", table: schema.financeEntries, ownerProperty: "ownerId" },
   { key: "financePlans", table: schema.financePlans, ownerProperty: "ownerId" },
-  { key: "financeDebts", table: schema.financeDebts, ownerProperty: "ownerId" },
   { key: "financeDebtRepayments", table: schema.financeDebtRepayments, ownerProperty: "ownerId" },
   { key: "financeDebtDrafts", table: schema.financeDebtDrafts, ownerProperty: "ownerId" },
   { key: "exercises", table: schema.exercises, ownerProperty: "ownerId" },

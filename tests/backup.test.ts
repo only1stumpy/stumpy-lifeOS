@@ -419,6 +419,20 @@ async function seed(database: ReturnType<typeof drizzle>) {
     dueOn: "2026-11-15",
     note: "старый долг",
   });
+  // The operation that opened the debt carries debt_id: restore must insert debts before entries (regression of a drill on 2026-11-29)
+  await database.insert(schema.financeEntries).values({
+    ownerId: OWNER_UUID,
+    accountId: ACCOUNT_PRB_UUID,
+    categoryId: CATEGORY_UUID,
+    debtId: DEBT_UUID,
+    entryType: "expense",
+    name: "Выдано в долг Ивану",
+    amount: "100.0000",
+    currency: "PRB",
+    rateToBase: null,
+    occurredAt: new Date("2026-10-27T13:00:00.000Z"),
+    source: "chat",
+  });
   await database.insert(schema.financeEntries).values({
     id: DEBT_REPAYMENT_ENTRY_UUID,
     ownerId: OWNER_UUID,
