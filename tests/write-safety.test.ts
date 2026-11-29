@@ -130,4 +130,22 @@ describe("безопасность записи: повторы, перепол�
     await withTelegramUser(tg, () => executeCommand(plan, { requestId }));
     assert.equal((await db.select().from(s.financePlans).where(eq(s.financePlans.ownerId, owner.id))).length, 1);
   });
+
+  test("«занял юре 100р до 10 декабря» даёт черновик долга со сроком, а не расход", async () => {
+    const tg = newTelegramId();
+    const owner = await ownerOf(db, tg);
+    await run(tg, { type: "account.save", name: "Касса", currency: "PRB", openingBalanceMinor: 100000, isDefault: true });
+    const text = "занял юре 100р до 10 декабря";
+    const intent = parseDebtMessage(text, "2026-11-28");
+    assert.ok(intent, "сообщение должно распознаваться как долг");
+    const result = await withTelegramUser(tg, () => createDebtCaptureDraft({ intent, messageText: text }));
+    assert.equal(result.draftIds.length, 1);
+    const [draft] = await db.select().from(s.financeDebtDrafts).where(eq(s.financeDebtDrafts.ownerId, owner.id));
+    assert.equal(draft.operation, "create");
+    assert.equal(draft.direction, "owed_to_me");
+    assert.equal(draft.personName, "юре");
+    assert.equal(draft.dueOn, "2026-12-10");
+    assert.equal(Number(draft.amount), 100);
+    assert.equal((await db.select().from(s.moneyDrafts).where(eq(s.moneyDrafts.ownerId, owner.id))).length, 0, "расходного черновика нет");
+  });
 });

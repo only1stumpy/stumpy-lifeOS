@@ -161,7 +161,7 @@ export function registerMessages(bot: Bot<Context>): void {
       }
 
       if (!photo) {
-        const debtIntent = parseDebtMessage(text);
+        const debtIntent = parseDebtMessage(text, dateKey(ctx.message?.date ? new Date(ctx.message.date * 1000) : new Date(), owner.timezone));
         if (debtIntent) {
           const result = await createDebtCaptureDraft({
             intent: debtIntent,
