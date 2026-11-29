@@ -16,8 +16,8 @@
 
 .dialog::backdrop {
   background: var(--c-47-30-39-a032);
-  -webkit-backdrop-filter: blur(5px) saturate(1.12);
-  backdrop-filter: blur(5px) saturate(1.12);
+  -webkit-backdrop-filter: blur(calc(5px * var(--glass-blur-k, 1))) saturate(calc(1.12 * var(--glass-sat-k, 1)));
+  backdrop-filter: blur(calc(5px * var(--glass-blur-k, 1))) saturate(calc(1.12 * var(--glass-sat-k, 1)));
 }
 
 .sheet {
@@ -42,8 +42,8 @@
     radial-gradient(ellipse 56% 42% at 98% 8%, var(--c-220-194-207-a028), transparent 76%),
     linear-gradient(150deg, var(--c-255-255-255-a078), var(--c-255-255-255-a062) 53%, var(--c-246-237-239-a066)),
     var(--c-250-246-245-a072);
-  -webkit-backdrop-filter: blur(24px) saturate(1.35);
-  backdrop-filter: blur(24px) saturate(1.35);
+  -webkit-backdrop-filter: blur(calc(24px * var(--glass-blur-k, 1))) saturate(calc(1.35 * var(--glass-sat-k, 1)));
+  backdrop-filter: blur(calc(24px * var(--glass-blur-k, 1))) saturate(calc(1.35 * var(--glass-sat-k, 1)));
   box-shadow:
     0 -8px 24px var(--c-61-37-48-a012-sh),
     inset 0 1px 0 var(--c-255-255-255-a095),

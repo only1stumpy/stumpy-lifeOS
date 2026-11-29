@@ -41,3 +41,14 @@
   padding-top: 16px;
   border-top: 1px solid var(--c-53-39-44-a015-ln);
 }
+
+/* Dark theme: colour glows behind the screen, like the app stage. */
+:global(:root[data-theme="dark"]) .screen {
+  background:
+    radial-gradient(ellipse 66% 31% at 104% 4%, var(--c-116-43-69-a02), transparent 72%),
+    radial-gradient(ellipse 66% 40% at -12% 26%, var(--c-196-221-202-a072), transparent 72%),
+    radial-gradient(ellipse 78% 40% at 110% 70%, var(--c-218-193-212-a076), transparent 72%),
+    radial-gradient(ellipse 70% 36% at 6% 98%, var(--c-240-219-195-a058), transparent 72%),
+    radial-gradient(ellipse 60% 30% at 52% 50%, rgba(60, 88, 200, 0.2), transparent 76%),
+    linear-gradient(160deg, #150d13 0%, #1b1018 55%, #120b10 100%);
+}

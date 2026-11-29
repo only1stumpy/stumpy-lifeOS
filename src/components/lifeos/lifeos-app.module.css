@@ -189,8 +189,8 @@
     radial-gradient(ellipse at 96% 88%, var(--surface-caustic), transparent 54%),
     linear-gradient(142deg, var(--c-255-255-255-a013), var(--c-255-255-255-a002) 48%, var(--c-255-255-255-a0075)),
     rgba(255, 255, 255, var(--glass-alpha));
-  -webkit-backdrop-filter: blur(9px) saturate(1.3);
-  backdrop-filter: blur(9px) saturate(1.3);
+  -webkit-backdrop-filter: blur(calc(9px * var(--glass-blur-k, 1))) saturate(calc(1.3 * var(--glass-sat-k, 1)));
+  backdrop-filter: blur(calc(9px * var(--glass-blur-k, 1))) saturate(calc(1.3 * var(--glass-sat-k, 1)));
   box-shadow:
     0 20px 48px var(--c-66-31-46-a011-sh),
     inset 0 1px 0 var(--c-255-255-255-a086),
@@ -1246,8 +1246,8 @@ button.backButton {
   background:
     linear-gradient(145deg, var(--c-255-255-255-a016), var(--c-255-255-255-a0025) 48%, var(--c-255-255-255-a0075)),
     var(--c-255-255-255-a008);
-  -webkit-backdrop-filter: blur(1px) saturate(1.12);
-  backdrop-filter: blur(1px) saturate(1.12);
+  -webkit-backdrop-filter: blur(calc(1px * var(--glass-blur-k, 1))) saturate(calc(1.12 * var(--glass-sat-k, 1)));
+  backdrop-filter: blur(calc(1px * var(--glass-blur-k, 1))) saturate(calc(1.12 * var(--glass-sat-k, 1)));
   box-shadow:
     0 18px 37px var(--c-64-32-46-a017-sh),
     inset 0 1px 0 var(--c-255-255-255-a082),
@@ -1262,8 +1262,8 @@ button.backButton {
   background:
     linear-gradient(145deg, var(--c-255-255-255-a03), var(--c-255-255-255-a006)),
     var(--c-255-255-255-a007);
-  -webkit-backdrop-filter: blur(4px) saturate(1.3);
-  backdrop-filter: blur(4px) saturate(1.3);
+  -webkit-backdrop-filter: blur(calc(4px * var(--glass-blur-k, 1))) saturate(calc(1.3 * var(--glass-sat-k, 1)));
+  backdrop-filter: blur(calc(4px * var(--glass-blur-k, 1))) saturate(calc(1.3 * var(--glass-sat-k, 1)));
   box-shadow:
     0 5px 14px var(--c-64-32-46-a012-sh),
     inset 0 1px 0 var(--c-255-255-255-a094),
@@ -1341,8 +1341,8 @@ button.backButton {
     radial-gradient(ellipse at 20% 0%, var(--c-255-255-255-a072), transparent 45%),
     linear-gradient(145deg, var(--c-255-255-255-a078), var(--c-255-255-255-a056)),
     var(--c-f4edef);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
-  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(calc(18px * var(--glass-blur-k, 1))) saturate(calc(1.2 * var(--glass-sat-k, 1)));
+  backdrop-filter: blur(calc(18px * var(--glass-blur-k, 1))) saturate(calc(1.2 * var(--glass-sat-k, 1)));
   box-shadow: 0 18px 54px var(--c-45-32-39-a02-sh), inset 0 1px 0 var(--c-255-255-255-a095);
 }
 
@@ -1656,4 +1656,32 @@ button.dateChip {
 
 :global(:root[data-lifeos-light="1"]) .sheetOption {
   background: var(--c-255-255-255-a082);
+}
+
+
+/* Dark theme: a more glassy, macOS-like material over vivid colour glows. */
+:global(:root[data-theme="dark"]) .stage {
+  background:
+    radial-gradient(ellipse 66% 31% at 104% 4%, var(--c-116-43-69-a02), transparent 72%),
+    radial-gradient(ellipse 66% 40% at -12% 26%, var(--c-196-221-202-a072), transparent 72%),
+    radial-gradient(ellipse 78% 40% at 110% 70%, var(--c-218-193-212-a076), transparent 72%),
+    radial-gradient(ellipse 70% 36% at 6% 98%, var(--c-240-219-195-a058), transparent 72%),
+    radial-gradient(ellipse 60% 30% at 52% 50%, rgba(60, 88, 200, 0.2), transparent 76%),
+    linear-gradient(160deg, #150d13 0%, #1b1018 55%, #120b10 100%);
+}
+
+:global(:root[data-theme="dark"]) .glassSurface,
+:global(:root[data-theme="dark"]) .todaySurface {
+  border-color: rgba(255, 255, 255, 0.2);
+  background:
+    radial-gradient(ellipse at var(--light-x, 14%) var(--light-y, 0%), rgba(255, 255, 255, 0.17), transparent 46%),
+    radial-gradient(ellipse at 100% 100%, rgba(222, 64, 96, 0.24), transparent 58%),
+    radial-gradient(ellipse at 0% 0%, rgba(110, 80, 220, 0.18), transparent 52%),
+    linear-gradient(142deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.02) 50%, rgba(255, 255, 255, 0.07)),
+    rgba(34, 22, 32, 0.36);
+  box-shadow:
+    0 26px 64px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35);
 }

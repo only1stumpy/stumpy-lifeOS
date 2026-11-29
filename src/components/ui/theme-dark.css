@@ -3,7 +3,7 @@
  * Switched by data-theme="dark" on <html> (see src/components/theme/theme.ts); light stays the approved reference.
  *
  * The accent stays burgundy in both themes. On dark, fills are a deeper burgundy with light text,
- * while text, links and icons use a wine burgundy #a52e3f (contrast about 2.7:1 on the dark paper, variant B agreed with the owner).
+ * while text, links and icons use a lighter wine red #d54d58 (contrast about 4.5:1 on the dark paper, raised at the owner's request after variant B).
  */
 :root {
   /* Accent as a fill (buttons, selected chips, checks, progress): the same burgundy as the text accent in light */
@@ -23,16 +23,21 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
+  /* Glass: a stronger material over vivid colour glows (see theme-colors.css and .stage in lifeos-app.module.css) */
+  --glass-blur-k: 2;
+  --glass-sat-k: 1.35;
+  --glass-alpha: 0.05;
+
   --ui-color-paper: #161014;
   --ui-color-ink: #f3e9ed;
-  --ui-color-ink-soft: #b9a9b1;
-  --ui-color-accent: #a52e3f;
-  --ui-color-accent-pressed: #bd3a4c;
-  --ui-color-accent-ring: #bd3a4c;
-  --ui-color-accent-tint: #a52e3f33;
-  --ui-color-accent-border: #a52e3f80;
-  --ui-color-accent-fill: #7d2233;
-  --ui-color-accent-fill-pressed: #6a1c2b;
+  --ui-color-ink-soft: #d2c6cc;
+  --ui-color-accent: #d54d58;
+  --ui-color-accent-pressed: #e5646d;
+  --ui-color-accent-ring: #e5646d;
+  --ui-color-accent-tint: #d54d5833;
+  --ui-color-accent-border: #d54d5880;
+  --ui-color-accent-fill: #8a2639;
+  --ui-color-accent-fill-pressed: #741f31;
   --ui-color-on-accent: #fff1f5;
   --ui-color-danger: #ff8f86;
   --ui-color-danger-border: #ff8f8666;
@@ -51,12 +56,12 @@
   --ui-shadow-sheet: 0 -10px 60px rgba(0, 0, 0, 0.55);
   --ui-shadow-toast: 0 10px 28px rgba(0, 0, 0, 0.6);
 
-  --ui-glass-rim: rgba(255, 255, 255, 0.16);
-  --ui-glass-rim-top: rgba(255, 255, 255, 0.3);
+  --ui-glass-rim: rgba(255, 255, 255, 0.22);
+  --ui-glass-rim-top: rgba(255, 255, 255, 0.4);
 
-  --slice-0: #a52e3f;
-  --slice-1: #7d2233;
-  --slice-2: #c0505f;
+  --slice-0: #d54d58;
+  --slice-1: #9c2d44;
+  --slice-2: #e58a8f;
   --slice-3: #a28a5b;
   --slice-4: #cfb27a;
   --slice-5: #75685d;
