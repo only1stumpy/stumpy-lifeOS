@@ -51,6 +51,15 @@ const FoodSchema = z
   })
   .strict();
 
+const DebtSchema = z
+  .object({
+    personName: z.string().trim().min(2).max(120),
+    direction: z.enum(["i_owe", "owed_to_me"]),
+    dueOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine((value) => !Number.isNaN(Date.parse(`${value}T12:00:00Z`)) && new Date(`${value}T12:00:00Z`).toISOString().slice(0, 10) === value).nullable(),
+    note: z.string().trim().max(300).nullable(),
+  })
+  .strict();
+
 const MoneySchema = z
   .object({
     label: z.string().trim().min(1).max(160),
@@ -58,6 +67,8 @@ const MoneySchema = z
     currency: currencyCodeSchema,
     kind: z.enum(["expense", "income"]),
     category: z.string().trim().min(1).max(100).nullable(),
+    /** Optional: replies of the model without the key stay valid. */
+    debt: DebtSchema.nullable().optional(),
   })
   .strict();
 
@@ -187,13 +198,14 @@ const SYSTEM_PROMPT = `Ты разбираешь сообщения и фото�
 - Если на фото этикетка, считай только читаемые значения. Не угадывай нечитаемые цифры. Если этикетка показывает значения на 100 г, но количество съеденного неизвестно, спроси о количестве.
 - Для денег amountMinor — целое число сотых долей валюты (копейки, центы): 85 рублей = 8500, 10 USD = 1000. currency — трёхбуквенный код: USD, EUR, RUB, MDL и так далее; для рубля ПМР код PRB. Сумма положительная. Не конвертируй валюты. Если валюта не названа, используй baseCurrency из данных. Всегда назначай категорию по смыслу названия операции и сообщения. Если подходит одна из предоставленных категорий, используй её; иначе выбери короткое понятное название категории. Например: маршрутка, автобус и такси — «Транспорт»; бензин и ремонт машины — «Авто»; продукты — «Продукты»; кафе, ресторан и доставка — «Кафе и рестораны»; зарплата — «Зарплата». Если в сообщении нет содержательной подсказки о категории, используй «Прочее». Не возвращай null и не задавай вопрос только о категории.
 - Определи kind=expense для трат, kind=income для доходов. Не создавай регулярный платёж без фактической операции.
+- Долги между людьми. Если пользователь дал кому-то деньги в долг («дал Юре в долг 100», «дал юре 100 в долг», «одолжил Ивану 500», «занял Юре 100» — в разговорной речи «занял кому-то» значит «дал взаймы») — это не обычная трата: money.kind=expense, money.category=«Выдано в долг» и money.debt={personName, direction="owed_to_me", dueOn, note}. Если он взял или занял деньги у человека («занял у Юры 100», «взял в долг у Юры», «одолжил у Ивана», «Иван одолжил мне 500») — money.kind=income, money.category=«Взято в долг» и money.debt с direction="i_owe". personName — имя человека из сообщения с заглавной буквы (в именительном падеже, если очевидно: «Юре» → «Юра»). dueOn — срок возврата в формате YYYY-MM-DD, если он назван («до 10 декабря», «до 10.12», «до конца месяца»): год бери из now, дата не раньше сегодняшней; если срока нет — null. note — null. Просто «дал юре 100» без слов о долге и займе — обычная трата, debt=null. Для обычных трат и доходов debt=null или не указывай.
 - Для даты используй переданные now и timeZone. Если время не указано, ставь now. Понимай явные слова вроде «вчера», «утром», «сейчас». Верни occurredAt как ISO datetime в UTC с суффиксом Z. Не угадывай дату, если текст неоднозначен: уточни её.
 - Если передана clarificationHistory, это короткая история незавершённого разбора, а не дополнительные операции. Считай последнее сообщение пользователя ответом на последний вопрос ассистента, если оно явно не описывает новое самостоятельное событие. При ответе вроде «доход» или «да» восстанови исходное событие из истории и текущего сообщения; не создавай запись без суммы и других обязательных данных. Если текущее сообщение явно описывает новое событие, разбирай его отдельно и не переноси в него значения из старого вопроса.
 - Если передан previousDraft и сообщение явно исправляет его, верни полную обновлённую версию черновика: сохрани все неизменённые значения и записи, меняй только то, что пользователь явно поправил. Если это новое независимое событие — не редактируй черновик.
 - Если нечего уверенно предложить, верни entries=[] и короткий вопрос в clarification. У каждой записи должен быть food, money или оба поля.
 
 ФОРМАТ
-Верни только объект JSON с ключами entries и clarification. У каждой записи ключи food, money, occurredAt. food — null или объект с label, portionLabel, calories, proteinGrams, fatGrams, carbsGrams, estimated. money — null или объект с label, amountMinor, currency (код из 3–5 латинских букв), kind (expense/income), category (строка). clarification — строка или null. Не оборачивай JSON в markdown.`;
+Верни только объект JSON с ключами entries и clarification. У каждой записи ключи food, money, occurredAt. food — null или объект с label, portionLabel, calories, proteinGrams, fatGrams, carbsGrams, estimated. money — null или объект с label, amountMinor, currency (код из 3–5 латинских букв), kind (expense/income), category (строка), debt (null или объект personName, direction (i_owe/owed_to_me), dueOn (YYYY-MM-DD или null), note (строка или null)). clarification — строка или null. Не оборачивай JSON в markdown.`;
 
 const REFERENCE_SYSTEM_PROMPT = `Ты — личный справочник LifeOS. Коротко и дружелюбно отвечай по-русски, обращайся на «ты».
 
@@ -875,6 +887,7 @@ function parseAnalysisPayload(
         : {
             ...entry.money,
             category: entry.money.category,
+            debt: entry.money.debt ?? null,
           },
   }));
 
