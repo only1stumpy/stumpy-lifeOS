@@ -8,6 +8,7 @@ import { formatMoney } from "@/domain/currencies";
 import type { AppReports } from "@/domain/app";
 import type { ModuleKey } from "@/domain/types";
 import { motionSpring, useMotionVariants } from "@/components/motion/motion-system";
+import { IncomeVsExpenses, MonthSpending } from "./finance-month-charts";
 import styles from "./module-reports.module.css";
 
 type ModuleReportsProps = { reports: AppReports; section: ModuleKey; /** The base currency that report amounts are expressed in. */ currency: string };
@@ -260,23 +261,6 @@ function NutritionReports({ reports }: { reports: AppReports }) {
   );
 }
 
-function ExpenseCategoryRows({ categories, currency }: { categories: AppReports["expenseCategories"]; currency: string }) {
-  const prefersReducedMotion = useReducedMotion() !== false;
-  if (categories.length === 0) return <p className={styles.emptyText}>За текущий месяц расходов по категориям пока нет.</p>;
-  const rows = [...categories].sort((a, b) => b.amountMinor - a.amountMinor);
-  const max = Math.max(...rows.map((row) => row.amountMinor));
-  return (
-    <ol className={styles.categoryList}>
-      {rows.map((category) => (
-        <li key={category.name}>
-          <div className={styles.categoryLine}><span>{category.name}</span><strong>{moneyLabel(currency, category.amountMinor)}</strong></div>
-          <div className={styles.barTrack} role="progressbar" aria-label={`Доля категории ${category.name}`} aria-valuemin={0} aria-valuemax={max} aria-valuenow={category.amountMinor}><motion.span initial={{ transform: prefersReducedMotion ? "scaleX(1)" : "scaleX(0)" }} animate={{ transform: `scaleX(${Math.max(2, category.amountMinor / max * 100) / 100})` }} transition={prefersReducedMotion ? { duration: 0 } : motionSpring.gentle} style={{ transformOrigin: "left center" }} /></div>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
 function expenseComparison(currency: string, current: number, previous: number, previousPeriodEnd: string): string {
   const difference = current - previous;
   const date = dayLabel(previousPeriodEnd, { day: "numeric", month: "long" });
@@ -291,7 +275,6 @@ function FinanceReports({ reports, currency }: { reports: AppReports; currency: 
   const current = reports.monthComparison.currentMinor;
   const previous = reports.monthComparison.previousMinor;
   const difference = current - previous;
-  const categoriesTotal = reports.expenseCategories.reduce((sum, item) => sum + item.amountMinor, 0);
   const largest = [...reports.largestPurchases].sort((a, b) => b.amountMinor - a.amountMinor);
   const repeats = [...reports.repeatPurchases].sort((a, b) => b.amountMinor - a.amountMinor);
   return (
@@ -305,9 +288,13 @@ function FinanceReports({ reports, currency }: { reports: AppReports; currency: 
         </div>
         <p className={`${styles.comparisonNote} ${difference > 0 ? styles.negative : difference < 0 ? styles.positive : ""}`}>{expenseComparison(currency, current, previous, reports.monthComparison.previousPeriodEnd)}</p>
       </section>
-      <section className={styles.reportSurface} aria-labelledby="lifeos-expense-categories-title">
-        <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Текущий месяц</p><h2 id="lifeos-expense-categories-title">По категориям</h2></div>{categoriesTotal > 0 && <span className={styles.periodLabel}>{moneyLabel(currency, categoriesTotal)}</span>}</div>
-        <ExpenseCategoryRows categories={reports.expenseCategories} currency={currency} />
+      <section className={styles.reportSurface} aria-labelledby="lifeos-month-spending-title">
+        <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>По категориям</p><h2 id="lifeos-month-spending-title">Траты за месяц</h2></div></div>
+        <MonthSpending months={reports.financeMonths} currency={currency} />
+      </section>
+      <section className={styles.reportSurface} aria-labelledby="lifeos-income-expense-title">
+        <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Шесть месяцев</p><h2 id="lifeos-income-expense-title">Доходы и расходы</h2></div></div>
+        <IncomeVsExpenses months={reports.financeMonths} currency={currency} />
       </section>
       <section className={styles.reportSurface} aria-labelledby="lifeos-purchases-title">
         <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Покупки</p><h2 id="lifeos-purchases-title">Куда уходят деньги</h2></div></div>

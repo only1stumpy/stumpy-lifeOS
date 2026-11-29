@@ -238,11 +238,25 @@ export async function loadSnapshot(selectedDate?: string): Promise<AppSnapshot> 
     const rows = monthlyExpenses.filter((v) => v.name.trim().toLocaleLowerCase("ru") === name);
     return { name: rows[0].name, count: rows.length, amountMinor: totalExpenses(rows) };
   }).filter((v) => v.count > 1).sort((a, b) => b.amountMinor - a.amountMinor);
+  const incomes = money.filter((v) => v.entryType === "income");
+  const financeMonths = Array.from({ length: 12 }, (_, i) => {
+    const at = new Date(Date.UTC(year, month - 1 - (11 - i), 1));
+    const key = at.toISOString().slice(0, 7);
+    const inMonth = (v: (typeof money)[number]) => { const date = dateKey(v.occurredAt, owner.timezone); return date.slice(0, 7) === key && date <= localDate; };
+    const monthExpenses = expenses.filter(inMonth);
+    return {
+      month: key,
+      expenseMinor: totalExpenses(monthExpenses),
+      incomeMinor: totalExpenses(incomes.filter(inMonth)),
+      categories: categories.map((category) => ({ name: category.name, amountMinor: totalExpenses(monthExpenses.filter((v) => v.categoryId === category.id)) })).filter((v) => v.amountMinor > 0).sort((a, b) => b.amountMinor - a.amountMinor),
+    };
+  });
   const gymReports = buildGymReports({ sessions, items: sessionItems, sets, exercises }, (date) => dateKey(date, owner.timezone));
   const reports: AppSnapshot["reports"] = {
     nutritionDays: buildNutritionHistoryDays(foods.map((food) => ({ occurredAt: food.occurredAt, macros: macroNumbers(food) })), owner.timezone, localDate),
     expenseDays: calendar.map((date) => ({ date, amountMinor: totalExpenses(expenses.filter((v) => dateKey(v.occurredAt, owner.timezone) === date)) })),
     expenseCategories: categories.map((category) => ({ name: category.name, amountMinor: totalExpenses(monthlyExpenses.filter((v) => v.categoryId === category.id)) })).filter((v) => v.amountMinor > 0).sort((a, b) => b.amountMinor - a.amountMinor),
+    financeMonths,
     monthComparison: { currentMinor: totalExpenses(monthlyExpenses.filter((v) => dateKey(v.occurredAt, owner.timezone) <= localDate)), previousMinor: totalExpenses(previousExpenses), previousPeriodEnd },
     repeatPurchases: repeated,
     largestPurchases: monthlyExpenses.map((v) => ({ name: v.name, amountMinor: totalExpenses([v]), occurredAt: v.occurredAt.toISOString() })).sort((a, b) => b.amountMinor - a.amountMinor).slice(0, 5),
