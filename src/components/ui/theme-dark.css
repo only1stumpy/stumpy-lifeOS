@@ -67,3 +67,15 @@
   --slice-5: #75685d;
   --guide-soft: #8f3a46;
 }
+
+/* The same colour glows as the app stage, so the screens before it (loaders, notices) do not look flat or different. */
+:root[data-theme="dark"] body {
+  background:
+    radial-gradient(ellipse 66% 31% at 104% 4%, var(--c-116-43-69-a02), transparent 72%),
+    radial-gradient(ellipse 66% 40% at -12% 26%, var(--c-196-221-202-a072), transparent 72%),
+    radial-gradient(ellipse 78% 40% at 110% 70%, var(--c-218-193-212-a076), transparent 72%),
+    radial-gradient(ellipse 70% 36% at 6% 98%, var(--c-240-219-195-a058), transparent 72%),
+    radial-gradient(ellipse 60% 30% at 52% 50%, rgba(60, 88, 200, 0.2), transparent 76%),
+    linear-gradient(160deg, #150d13 0%, #1b1018 55%, #120b10 100%);
+  background-attachment: fixed;
+}
