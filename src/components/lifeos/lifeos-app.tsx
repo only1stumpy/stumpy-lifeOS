@@ -36,7 +36,7 @@ type LifeOSAppProps = {
   snapshot: AppSnapshot | null;
   onAction(action: LifeOSAction): void;
   onOpenAiProviders(): void;
-  onCloseAiProviders(): void;
+  onCloseAiProviders(): boolean;
   aiSettingsActive: boolean;
   aiSettingsContent: ReactNode;
   onHaptic?(kind: "selection" | "success" | "error"): void;
@@ -150,6 +150,13 @@ function timeLabel(value: string, timeZone: string): string {
 function moneyLabel(minor: number, currency: string, signed = false): string {
   const prefix = minor < 0 ? "−" : signed && minor > 0 ? "+" : "";
   return `${prefix}${formatMoney(Math.abs(minor), currency)}`;
+}
+
+/** Headline balance in the base currency when the account is in another one and its manual rate is known. */
+function headlineBalance(account: { balanceMinor: number; currency: string }, settings: { baseCurrency: string; rates: Record<string, string> }): { minor: number; currency: string; converted: boolean } {
+  const rate = Number(settings.rates[account.currency]);
+  if (account.currency === settings.baseCurrency || !(rate > 0)) return { minor: account.balanceMinor, currency: account.currency, converted: false };
+  return { minor: Math.round(account.balanceMinor * rate), currency: settings.baseCurrency, converted: true };
 }
 
 function moneyAmountLabel(minor: number): string {
@@ -584,10 +591,10 @@ function LifeOSApp({ snapshot, onAction, onOpenAiProviders, onCloseAiProviders, 
   };
 
   const navigate = (key: ModuleKey) => {
+    if (aiSettingsActive && onCloseAiProviders() === false) return;
     if (key !== section) onHaptic?.("selection");
     // Every tab opens from the top instead of keeping the previous scroll position.
     if (key !== section || aiSettingsActive) window.scrollTo({ top: 0 });
-    if (aiSettingsActive) onCloseAiProviders();
     setSection(key);
     if (key !== "gym") {
       setSelectedExerciseId(null);
@@ -667,8 +674,8 @@ function LifeOSApp({ snapshot, onAction, onOpenAiProviders, onCloseAiProviders, 
           <ModuleHeading title="Финансы" onOpen={() => navigate("finance")} />
           <motion.div className={styles.financeSummary} variants={motionVariants.staggerGroup} initial="initial" animate="animate">
             <Stat
-              value={primaryAccount ? <AnimatedNumber value={primaryAccount.balanceMinor} format={(minor) => moneyAmountLabel(Math.round(minor))} ariaLabel={moneyLabel(primaryAccount.balanceMinor, primaryAccount.currency)} /> : "—"}
-              unit={primaryAccount ? currencyUnit(primaryAccount.currency) : undefined}
+              value={primaryAccount ? <AnimatedNumber value={headlineBalance(primaryAccount, snapshot.settings).minor} format={(minor) => moneyAmountLabel(Math.round(minor))} ariaLabel={moneyLabel(headlineBalance(primaryAccount, snapshot.settings).minor, headlineBalance(primaryAccount, snapshot.settings).currency)} /> : "—"}
+              unit={primaryAccount ? currencyUnit(headlineBalance(primaryAccount, snapshot.settings).currency) : undefined}
               label="Основной счёт"
               detail={primaryAccount ? primaryAccount.name.trim() || "Основной счёт" : "Счёт не настроен"}
               tone="amber"
@@ -764,10 +771,10 @@ function LifeOSApp({ snapshot, onAction, onOpenAiProviders, onCloseAiProviders, 
                 <div className={styles.financeBalance}>
                   <span className={styles.financeBalanceLabel}>Текущий баланс</span>
                   <strong className={styles.financeBalanceValue}>
-                    <AnimatedNumber value={primaryAccount.balanceMinor} format={(minor) => moneyAmountLabel(Math.round(minor))} ariaLabel={moneyLabel(primaryAccount.balanceMinor, primaryAccount.currency)} />
-                    <small>{currencyUnit(primaryAccount.currency)}</small>
+                    <AnimatedNumber value={headlineBalance(primaryAccount, snapshot.settings).minor} format={(minor) => moneyAmountLabel(Math.round(minor))} ariaLabel={moneyLabel(headlineBalance(primaryAccount, snapshot.settings).minor, headlineBalance(primaryAccount, snapshot.settings).currency)} />
+                    <small>{currencyUnit(headlineBalance(primaryAccount, snapshot.settings).currency)}</small>
                   </strong>
-                  <span className={styles.financeBalanceAccount}>{primaryAccount.name.trim() || "Основной счёт"} · {currencyName(primaryAccount.currency)}</span>
+                  <span className={styles.financeBalanceAccount}>{primaryAccount.name.trim() || "Основной счёт"} · {currencyName(headlineBalance(primaryAccount, snapshot.settings).currency)}</span>
                 </div>
               ) : (
                 <div className={styles.financeEmptyBalance}>
