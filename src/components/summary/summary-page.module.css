@@ -87,8 +87,8 @@
   border-radius: var(--ui-radius-panel);
   background: var(--c-255-255-255-a032);
   box-shadow: 0 8px 24px var(--c-76-48-59-a0045-sh), inset 0 1px 0 var(--ui-glass-rim-top);
-  backdrop-filter: blur(12px) saturate(1.2);
-  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(calc(12px * var(--glass-blur-k, 1))) saturate(calc(1.2 * var(--glass-sat-k, 1)));
+  -webkit-backdrop-filter: blur(calc(12px * var(--glass-blur-k, 1))) saturate(calc(1.2 * var(--glass-sat-k, 1)));
 }
 
 .periodNav > button {
@@ -174,8 +174,8 @@
     radial-gradient(ellipse at 96% 92%, var(--surface-caustic), transparent 56%),
     linear-gradient(142deg, var(--c-255-255-255-a034), var(--c-255-255-255-a012) 52%, var(--c-255-255-255-a026)),
     var(--c-255-255-255-a02);
-  -webkit-backdrop-filter: blur(9px) saturate(1.3);
-  backdrop-filter: blur(9px) saturate(1.3);
+  -webkit-backdrop-filter: blur(calc(9px * var(--glass-blur-k, 1))) saturate(calc(1.3 * var(--glass-sat-k, 1)));
+  backdrop-filter: blur(calc(9px * var(--glass-blur-k, 1))) saturate(calc(1.3 * var(--glass-sat-k, 1)));
   box-shadow:
     0 20px 48px var(--c-66-31-46-a011-sh),
     inset 0 1px 0 var(--c-255-255-255-a086),
