@@ -9,12 +9,13 @@ test("диаграмма трат: нулевые категории отбра�
   assert.equal(buildSlices([]).length, 0);
 });
 
-test("диаграмма трат: хвост из нескольких категорий сворачивается в «Прочее», одна лишняя не прячется", () => {
-  const many = Array.from({ length: 8 }, (_, index) => ({ name: `К${index}`, amountMinor: 800 - index * 10 }));
+test("диаграмма трат: показываются все категории, цвета повторяются по кругу, сортировка по сумме", () => {
+  const many = Array.from({ length: 15 }, (_, index) => ({ name: `К${index}`, amountMinor: 800 - index * 10 }));
   const slices = buildSlices(many);
-  assert.equal(slices.length, 6);
-  assert.equal(slices.at(-1)?.name, "Прочее");
-  assert.equal(slices.at(-1)?.amountMinor, many.slice(5).reduce((sum, item) => sum + item.amountMinor, 0));
-  assert.equal(buildSlices(many.slice(0, 6)).length, 6, "ровно шесть категорий остаются как есть");
-  assert.equal(buildSlices(many.slice(0, 6)).at(-1)?.name, "К5");
+  assert.equal(slices.length, 15, "ничего не сворачивается в «Прочее»");
+  assert.ok(slices.every((slice) => slice.name !== "Прочее"));
+  assert.deepEqual(slices.map((slice) => slice.name), many.map((item) => item.name), "самая большая первой");
+  assert.equal(slices[12]?.color, slices[0]?.color, "после двенадцати цвета идут по кругу");
+  assert.equal(new Set(slices.slice(0, 12).map((slice) => slice.color)).size, 12, "первые двенадцать цветов разные");
+  assert.equal(Math.round(slices.reduce((sum, slice) => sum + slice.share, 0) * 1e6) / 1e6, 1);
 });
