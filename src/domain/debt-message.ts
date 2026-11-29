@@ -175,11 +175,11 @@ function parseCreate(createText: string, openedAs: "transfer" | "opening_balance
   const iOwe = /^(?:я\s+)?долж(?:ен|на|ны)?\s+(.+)$/iu.exec(extracted.before);
   if (iOwe) return createIntent(iOwe[1], "i_owe", extracted.amountMinor, openedAs);
 
-  const lent = /^(?:я\s+)?одолжил(?:а|и|о)?\s+(.+)$/iu.exec(extracted.before);
+  const lent = /^(?:я\s+)?одолжил(?:а|и|о)?\s+(?!у\s)(.+)$/iu.exec(extracted.before);
   if (lent) return createIntent(lent[1], "owed_to_me", extracted.amountMinor, openedAs);
 
-  // «занял у Юры 100», «взял в долг у Юры 100»: the money came to the sender
-  const borrowedFrom = /^(?:я\s+)?(?:занял(?:а|и|о)?|взял(?:а|и|о)?(?:\s+в\s+долг)?)\s+у\s+(.+)$/iu.exec(extracted.before);
+  // «занял у Юры 100», «одолжил у Юры 100», «взял в долг у Юры 100»: the money came to the sender
+  const borrowedFrom = /^(?:я\s+)?(?:занял(?:а|и|о)?|одолжил(?:а|и|о)?|взял(?:а|и|о)?(?:\s+в\s+долг)?)\s+у\s+(.+)$/iu.exec(extracted.before);
   if (borrowedFrom) return createIntent(borrowedFrom[1], "i_owe", extracted.amountMinor, openedAs);
 
   // «занял Юре 100» (colloquially: lent to Yura), «дал в долг Юре 100»: the money went to the person

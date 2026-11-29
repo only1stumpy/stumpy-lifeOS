@@ -8,7 +8,7 @@ import { currencyUnit } from "@/domain/currencies";
 import { convertEntryToCurrentBaseMinor, dateKey, sumMacros, weightStampToDate } from "@/domain/math";
 import { shouldSuggestLoadIncrease } from "@/domain/progression";
 import { ACTIVITY_LEVELS, GOALS, ageOn, type NutritionProfile } from "@/domain/nutrition";
-import { disabledModulesMessage, filterEntriesByModules, normalizeDisabledFeatures, normalizeModules, resolveFeatures } from "@/domain/modules";
+import { disabledFeatureMessage, disabledModulesMessage, filterEntriesByModules, normalizeDisabledFeatures, normalizeModules, resolveFeatures } from "@/domain/modules";
 import { AppError, assertConsent } from "./http";
 import { draftExpiresAt } from "./retention";
 import { CONSENT_EXEMPT_COMMANDS } from "@/domain/privacy";
@@ -495,6 +495,11 @@ export async function analyzeCapture(input: Pick<AnalyzeMessageInput, "text" | "
     const code = noAccount.money.currency;
     throw new AppError(400, `Нет счёта в валюте ${code}. Добавь такой счёт в LifeOS или напиши сумму без валюты — она запишется в ${baseCurrency}.`);
   }
+  // The model marked the message as lending or borrowing: it becomes a debt draft, and debts live in the base currency.
+  if (analysis.entries.some((entry) => entry.money?.debt)) {
+    if (!resolveFeatures(modules, owner.disabledFeatures).includes("finance.debts")) throw new AppError(400, disabledFeatureMessage("finance.debts"));
+    if (analysis.entries.some((entry) => entry.money?.debt && entry.money.currency !== baseCurrency)) throw new AppError(400, `Долги ведутся в основной валюте (${baseCurrency}). Напиши сумму без валюты: она запишется в ${baseCurrency}.`);
+  }
   const draftIds: string[] = [];
   await getDb().transaction(async (tx) => {
     if (input.previousDraftId) await tx.update(s.captureDrafts).set({ status: "cancelled", messageText: null }).where(and(eq(s.captureDrafts.ownerId, owner.id), eq(s.captureDrafts.id, input.previousDraftId), eq(s.captureDrafts.status, "pending")));
@@ -503,9 +508,16 @@ export async function analyzeCapture(input: Pick<AnalyzeMessageInput, "text" | "
       ? [{ ...entry, money: null }, { ...entry, food: null }]
       : [entry]);
     for (const entry of separated) {
-      const [capture] = await tx.insert(s.captureDrafts).values({ ownerId: owner.id, telegramUpdateRowId: input.telegramUpdateRowId, kind: entry.food ? "nutrition" : "finance", messageText: input.text, expiresAt: draftExpiresAt() }).returning();
+      const debt = entry.money?.debt ?? null;
+      const [capture] = await tx.insert(s.captureDrafts).values({ ownerId: owner.id, telegramUpdateRowId: input.telegramUpdateRowId, kind: entry.food ? "nutrition" : debt ? "debt" : "finance", messageText: input.text, expiresAt: draftExpiresAt() }).returning();
       draftIds.push(capture.id);
       const occurredAt = new Date(entry.occurredAt);
+      if (entry.money && debt) {
+        const debtAccount = accounts.find((v) => v.id === defaultAccountId && v.currency === baseCurrency) ?? accounts.find((v) => v.currency === baseCurrency);
+        if (!debtAccount) throw new AppError(400, "Нет счёта в основной валюте, с которого записать долг. Добавь счёт в LifeOS.");
+        await tx.insert(s.financeDebtDrafts).values({ ownerId: owner.id, captureDraftId: capture.id, operation: "create", personName: debt.personName, direction: debt.direction, amount: debtAmountFromMinor(entry.money.amountMinor), openedAs: "transfer", debtId: null, accountId: debtAccount.id, dueOn: debt.dueOn, note: debt.note, occurredAt });
+        continue;
+      }
       if (entry.food) await tx.insert(s.nutritionDrafts).values({ ownerId: owner.id, captureDraftId: capture.id, name: entry.food.label, portionLabel: entry.food.portionLabel, ...macroStrings(entry.food), estimated: entry.food.estimated, occurredAt });
       if (entry.money) {
         const chosen = accounts.find((v) => v.id === defaultAccountId && v.currency === entry.money!.currency) ?? accounts.find((v) => v.currency === entry.money!.currency);

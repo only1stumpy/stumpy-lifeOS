@@ -3,7 +3,7 @@ import { after, before, describe, test } from "node:test";
 import { and, eq } from "drizzle-orm";
 import * as schema from "../src/db/schema";
 import { createCommandDb, releaseCommandDb, newTelegramId, ownerOf, snapshotOf, type CommandDb } from "./helpers/command-db";
-import { createBotHarness, foodAndExpenseReply } from "./helpers/bot-harness";
+import { createBotHarness, debtReply, foodAndExpenseReply } from "./helpers/bot-harness";
 
 // The real bot on PGlite. Only Telegram's Bot API and the AI provider are replaced.
 // Hooks live inside a suite: with --test-isolation=none top-level hooks would run once for the whole process.
@@ -196,5 +196,41 @@ test("«занял юре 100р до 10 декабря»: черновик до�
   assert.equal(debts[0]?.direction, "owed_to_me");
   assert.equal(debts[0]?.dueOn, "2026-12-10");
   assert.equal(Number(debts[0]?.originalAmount), 100);
+});
+test("ИИ узнаёт долг в любой формулировке: «дал юре в долг 100р до 10.12» — черновик долга со сроком, «Записать» создаёт долг", async () => {
+  const tg = newTelegramId();
+  await harness.onboard(tg);
+  const owner = await ownerOf(db, tg);
+  harness.answerAiWith(debtReply({ personName: "Юра", direction: "owed_to_me", dueOn: "2026-12-10" }));
+  harness.clearCalls();
+  await harness.deliver(tg, harness.messageUpdate(tg, "дал юре в долг 100р до 10.12"));
+  assert.equal(harness.aiAnalysisCalls().length, 1, "формулировку разобрал ИИ");
+  const drafts = await draftsOf(owner.id);
+  assert.equal(drafts.length, 1);
+  assert.equal(drafts[0]?.kind, "debt");
+  const message = harness.callsTo("sendMessage").find((call) => String(call.payload.text).startsWith("Проверь, пожалуйста"));
+  assert.match(String(message?.payload.text), /Юра/);
+  assert.match(String(message?.payload.text), /Срок: 2026-12-10/);
+  assert.doesNotMatch(String(message?.payload.text), /Расход/);
+  assert.deepEqual(keyboardLabels(message!.payload).map((button) => button.text), ["Записать", "Исправить", "Отменить"]);
+  assert.equal((await db.select().from(schema.moneyDrafts).where(eq(schema.moneyDrafts.ownerId, owner.id))).length, 0, "расходного черновика нет");
+
+  await harness.deliver(tg, harness.callbackUpdate(tg, `confirm:${drafts[0]!.id}`));
+  const debts = await db.select().from(schema.financeDebts).where(eq(schema.financeDebts.ownerId, owner.id));
+  assert.equal(debts.length, 1);
+  assert.equal(debts[0]?.direction, "owed_to_me");
+  assert.equal(debts[0]?.dueOn, "2026-12-10");
+  assert.equal(Number(debts[0]?.originalAmount), 100);
+});
+
+test("«одолжил у юры 100» — долг владельца (i_owe), без ИИ", async () => {
+  const tg = newTelegramId();
+  await harness.onboard(tg);
+  const owner = await ownerOf(db, tg);
+  harness.answerAiWith(debtReply({ personName: "Юра", direction: "i_owe", dueOn: null }));
+  await harness.deliver(tg, harness.messageUpdate(tg, "одолжил у юры 100"));
+  const [draft] = await db.select().from(schema.financeDebtDrafts).where(eq(schema.financeDebtDrafts.ownerId, owner.id));
+  assert.equal(draft?.direction, "i_owe");
+  assert.equal(draft?.dueOn, null);
 });
 });

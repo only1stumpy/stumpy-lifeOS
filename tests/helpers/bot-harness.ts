@@ -93,3 +93,13 @@ export const foodAndExpenseReply = (overrides: { calories?: number; amountMinor?
   }],
   clarification: null,
 }));
+
+/** The model's reply for lending or borrowing between people: a money entry with a debt block. */
+export const debtReply = (debt: { personName: string; direction: "i_owe" | "owed_to_me"; dueOn: string | null }, amountMinor = 10_000) => chatReply(JSON.stringify({
+  entries: [{
+    food: null,
+    money: { label: debt.direction === "owed_to_me" ? `Дал ${debt.personName} в долг` : `Занял у ${debt.personName}`, amountMinor, currency: "PRB", kind: debt.direction === "owed_to_me" ? "expense" : "income", category: debt.direction === "owed_to_me" ? "Выдано в долг" : "Взято в долг", debt: { ...debt, note: null } },
+    occurredAt: new Date().toISOString(),
+  }],
+  clarification: null,
+}));

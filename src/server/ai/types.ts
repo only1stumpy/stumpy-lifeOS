@@ -33,6 +33,17 @@ export type AnalysisMoney = {
   currency: string;
   kind: "expense" | "income";
   category: string | null;
+  /** Set when the message is about lending or borrowing money between people: the draft becomes a debt, not an expense. */
+  debt?: AnalysisDebt | null;
+};
+
+export type AnalysisDebt = {
+  personName: string;
+  /** «owed_to_me»: the sender gave money (kind expense); «i_owe»: the sender received money (kind income). */
+  direction: "i_owe" | "owed_to_me";
+  /** YYYY-MM-DD or null. */
+  dueOn: string | null;
+  note: string | null;
 };
 
 export type AnalysisEntry = {
