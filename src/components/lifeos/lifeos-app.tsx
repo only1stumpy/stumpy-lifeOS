@@ -677,7 +677,7 @@ function LifeOSApp({ snapshot, onAction, onOpenAiProviders, onCloseAiProviders, 
               value={primaryAccount ? <AnimatedNumber value={headlineBalance(primaryAccount, snapshot.settings).minor} format={(minor) => moneyAmountLabel(Math.round(minor))} ariaLabel={moneyLabel(headlineBalance(primaryAccount, snapshot.settings).minor, headlineBalance(primaryAccount, snapshot.settings).currency)} /> : "—"}
               unit={primaryAccount ? currencyUnit(headlineBalance(primaryAccount, snapshot.settings).currency) : undefined}
               label="Основной счёт"
-              detail={primaryAccount ? [primaryAccount.name.trim() || "Основной счёт", headlineBalance(primaryAccount, snapshot.settings).converted ? moneyLabel(primaryAccount.balanceMinor, primaryAccount.currency) : null].filter(Boolean).join(" · ") : "Счёт не настроен"}
+              detail={primaryAccount ? primaryAccount.name.trim() || "Основной счёт" : "Счёт не настроен"}
               tone="amber"
             />
             <Stat value={<AnimatedNumber value={snapshot.finance.spentTodayMinor} format={(minor) => moneyAmountLabel(Math.round(minor))} ariaLabel={moneyLabel(snapshot.finance.spentTodayMinor, snapshot.settings.baseCurrency)} />} unit={currencyUnit(snapshot.settings.baseCurrency)} label="Потрачено сегодня" tone="amber" />
@@ -774,7 +774,7 @@ function LifeOSApp({ snapshot, onAction, onOpenAiProviders, onCloseAiProviders, 
                     <AnimatedNumber value={headlineBalance(primaryAccount, snapshot.settings).minor} format={(minor) => moneyAmountLabel(Math.round(minor))} ariaLabel={moneyLabel(headlineBalance(primaryAccount, snapshot.settings).minor, headlineBalance(primaryAccount, snapshot.settings).currency)} />
                     <small>{currencyUnit(headlineBalance(primaryAccount, snapshot.settings).currency)}</small>
                   </strong>
-                  <span className={styles.financeBalanceAccount}>{primaryAccount.name.trim() || "Основной счёт"} · {headlineBalance(primaryAccount, snapshot.settings).converted ? moneyLabel(primaryAccount.balanceMinor, primaryAccount.currency) : currencyName(primaryAccount.currency)}</span>
+                  <span className={styles.financeBalanceAccount}>{primaryAccount.name.trim() || "Основной счёт"} · {currencyName(headlineBalance(primaryAccount, snapshot.settings).currency)}</span>
                 </div>
               ) : (
                 <div className={styles.financeEmptyBalance}>
