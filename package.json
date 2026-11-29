@@ -24,23 +24,23 @@
     "version": "npm run docs:readme && git add README.md"
   },
   "dependencies": {
-    "@neondatabase/serverless": "1.2.0",
+    "@neondatabase/serverless": "1.2.1",
     "dotenv": "18.0.10",
     "drizzle-orm": "0.45.4",
-    "grammy": "1.46.0",
-    "motion": "14.13.0",
+    "grammy": "1.48.0",
+    "motion": "14.14.0",
     "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "0.5.16",
-    "@types/node": "26.6.6",
-    "@types/react": "19.3.0",
+    "@electric-sql/pglite": "0.6.0",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "drizzle-kit": "0.31.11",
-    "eslint": "10.14.0",
+    "eslint": "10.15.0",
     "eslint-config-next": "16.4.6",
     "tsx": "4.23.15",
     "typescript": "5.9.3"
