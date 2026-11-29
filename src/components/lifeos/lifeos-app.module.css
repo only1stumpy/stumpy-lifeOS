@@ -54,7 +54,7 @@
 
 .stage button:focus-visible,
 .stage [tabindex]:focus-visible {
-  outline: 3px solid var(--c-116-43-69-a065);
+  outline: 3px solid var(--c-116-43-69-a065-ln);
   outline-offset: 3px;
 }
 
@@ -182,7 +182,7 @@
   isolation: isolate;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid var(--c-255-255-255-a068);
+  border: 1px solid var(--c-255-255-255-a068-ln);
   border-radius: var(--surface-radius);
   background:
     radial-gradient(ellipse at var(--light-x) var(--light-y), var(--c-255-255-255-a02), transparent 42%),
@@ -203,10 +203,10 @@
   z-index: -1;
   inset: 1px;
   border: 1px solid transparent;
-  border-top-color: var(--c-255-255-255-a09);
-  border-left-color: var(--c-255-255-255-a052);
-  border-right-color: var(--c-255-255-255-a034);
-  border-bottom-color: var(--c-255-255-255-a036);
+  border-top-color: var(--c-255-255-255-a09-ln);
+  border-left-color: var(--c-255-255-255-a052-ln);
+  border-right-color: var(--c-255-255-255-a034-ln);
+  border-bottom-color: var(--c-255-255-255-a036-ln);
   border-radius: calc(var(--surface-radius) - 1px);
   box-shadow: inset 0 -1px 0 var(--c-116-43-69-a006-sh), inset 0 1px 1px var(--c-255-255-255-a018);
   content: "";
@@ -217,7 +217,7 @@
   --surface-radius: 31px;
   --surface-caustic: var(--c-116-43-69-a0065);
   padding: 0 28px;
-  border-color: var(--c-255-255-255-a072);
+  border-color: var(--c-255-255-255-a072-ln);
   background:
     radial-gradient(ellipse at 14% 0%, var(--c-255-255-255-a022), transparent 44%),
     radial-gradient(ellipse at 96% 90%, var(--surface-caustic), transparent 54%),
@@ -707,7 +707,7 @@
   min-height: 32px;
   place-items: center;
   padding: 0 8px;
-  border: 1px solid var(--c-255-255-255-a065);
+  border: 1px solid var(--c-255-255-255-a065-ln);
   border-radius: 99px;
   background: var(--c-255-255-255-a028);
   color: var(--muted);
@@ -993,7 +993,7 @@ button.backButton {
   justify-content: center;
   gap: 4px;
   padding: 8px 12px;
-  border: 1px solid var(--c-107-102-132-a023);
+  border: 1px solid var(--c-107-102-132-a023-ln);
   border-radius: 12px;
   background: var(--c-255-255-255-a025);
   color: var(--gym) !important;
@@ -1008,7 +1008,7 @@ button.backButton {
 }
 
 .setButton:disabled {
-  border-color: var(--c-102-131-109-a025);
+  border-color: var(--c-102-131-109-a025-ln);
   background: var(--c-102-131-109-a012);
   color: var(--c-4e6e56-fg) !important;
   cursor: default;
@@ -1241,7 +1241,7 @@ button.backButton {
   align-items: center;
   margin-inline: auto;
   padding: 7px;
-  border: 1px solid var(--c-255-255-255-a062);
+  border: 1px solid var(--c-255-255-255-a062-ln);
   border-radius: 999px;
   background:
     linear-gradient(145deg, var(--c-255-255-255-a016), var(--c-255-255-255-a0025) 48%, var(--c-255-255-255-a0075)),
@@ -1257,7 +1257,7 @@ button.backButton {
 .dockLens {
   position: absolute;
   inset: 6px;
-  border: 1px solid var(--c-255-255-255-a086);
+  border: 1px solid var(--c-255-255-255-a086-ln);
   border-radius: 999px;
   background:
     linear-gradient(145deg, var(--c-255-255-255-a03), var(--c-255-255-255-a006)),
@@ -1335,7 +1335,7 @@ button.backButton {
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
   padding: 12px 20px max(20px, var(--lifeos-safe-bottom));
-  border: 1px solid var(--c-255-255-255-a094);
+  border: 1px solid var(--c-255-255-255-a094-ln);
   border-radius: 26px;
   background:
     radial-gradient(ellipse at 20% 0%, var(--c-255-255-255-a072), transparent 45%),
@@ -1387,7 +1387,7 @@ button.backButton {
   justify-content: space-between;
   gap: 12px;
   padding: 12px 16px;
-  border: 1px solid var(--c-255-255-255-a078);
+  border: 1px solid var(--c-255-255-255-a078-ln);
   border-radius: 15px;
   background: var(--c-255-255-255-a032);
   box-shadow: inset 0 1px 0 var(--c-255-255-255-a072);
@@ -1503,14 +1503,14 @@ button.backButton {
   .dock,
   .actionSheet,
   .sheetOption {
-    border-color: var(--c-69-42-54-a048);
+    border-color: var(--c-69-42-54-a048-ln);
     background: var(--c-250-247-246-a097);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 
   .dockLens { border-color: var(--wine); }
-  .setButton { border-color: var(--c-69-42-54-a048); }
+  .setButton { border-color: var(--c-69-42-54-a048-ln); }
 }
 
 @supports not (backdrop-filter: blur(1px)) {
@@ -1628,7 +1628,7 @@ button.dateChip {
 }
 
 .dateControl:has(input:focus-visible) {
-  outline: 3px solid var(--c-5b2439);
+  outline: 3px solid var(--c-5b2439-ln);
   outline-offset: 3px;
   border-radius: 8px;
 }

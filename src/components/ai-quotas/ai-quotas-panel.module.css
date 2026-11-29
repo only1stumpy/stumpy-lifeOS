@@ -34,7 +34,7 @@
   margin-inline: auto;
   padding: 16px 24px max(28px, var(--lifeos-inset-bottom));
   overflow: hidden;
-  border: 1px solid var(--c-255-255-255-a078);
+  border: 1px solid var(--c-255-255-255-a078-ln);
   border-bottom: 0;
   border-radius: var(--surface-radius) var(--surface-radius) 0 0;
   background:
@@ -55,8 +55,8 @@
   z-index: -1;
   inset: 1px 1px 0;
   border: 1px solid transparent;
-  border-top-color: var(--c-255-255-255-a092);
-  border-inline-color: var(--c-255-255-255-a035);
+  border-top-color: var(--c-255-255-255-a092-ln);
+  border-inline-color: var(--c-255-255-255-a035-ln);
   border-bottom: 0;
   border-radius: calc(var(--surface-radius) - 1px) calc(var(--surface-radius) - 1px) 0 0;
   content: "";
@@ -144,7 +144,7 @@
 
 .usageCard {
   padding: 20px 16px 16px;
-  border: 1px solid var(--c-255-255-255-a086);
+  border: 1px solid var(--c-255-255-255-a086-ln);
   border-radius: 23px;
   background:
     radial-gradient(ellipse 70% 70% at 0% 0%, var(--c-255-255-255-a072), transparent 78%),
@@ -155,7 +155,7 @@
 .usageHeading {
   align-items: flex-start;
   padding-bottom: 16px;
-  border-bottom: 1px solid var(--c-116-43-69-a013);
+  border-bottom: 1px solid var(--c-116-43-69-a013-ln);
 }
 
 .usageHeading > div > span {
@@ -173,7 +173,7 @@
 .usageBadge {
   flex: 0 0 auto;
   padding: 6px 8px;
-  border: 1px solid var(--c-116-43-69-a015);
+  border: 1px solid var(--c-116-43-69-a015-ln);
   border-radius: 999px;
   color: var(--c-742b45-fg);
   font-size: 13px;
@@ -247,7 +247,7 @@
 .legacyQuotaSection {
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 1px solid var(--c-116-43-69-a016);
+  border-top: 1px solid var(--c-116-43-69-a016-ln);
 }
 
 .modelLine {
@@ -280,12 +280,12 @@
   display: grid;
   gap: 0;
   margin-top: 20px;
-  border-top: 1px solid var(--c-116-43-69-a016);
+  border-top: 1px solid var(--c-116-43-69-a016-ln);
 }
 
 .metric {
   padding: 20px 0 16px;
-  border-bottom: 1px solid var(--c-116-43-69-a016);
+  border-bottom: 1px solid var(--c-116-43-69-a016-ln);
 }
 
 .metricHeading,
@@ -415,13 +415,13 @@
 @media (prefers-reduced-transparency: reduce) {
   .dialog::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--c-47-30-39-a042); }
   .sheet { background: var(--c-249-245-245-a098); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .metric { border-color: var(--c-69-42-54-a042); }
+  .metric { border-color: var(--c-69-42-54-a042-ln); }
 }
 
 @media (prefers-contrast: more) {
   .dialog::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; }
   .sheet,
-  .metric { border-color: var(--c-69-42-54-a048); }
+  .metric { border-color: var(--c-69-42-54-a048-ln); }
   .message,
   .empty,
   .note,
@@ -445,5 +445,5 @@
 }
 
 :global(:root[data-lifeos-light="1"]) .metric {
-  border-color: var(--c-69-42-54-a042);
+  border-color: var(--c-69-42-54-a042-ln);
 }

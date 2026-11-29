@@ -251,7 +251,7 @@
   .totals,
   .group + .group,
   .groupEmpty {
-    border-color: var(--c-69-42-54-a04);
+    border-color: var(--c-69-42-54-a04-ln);
   }
 }
 

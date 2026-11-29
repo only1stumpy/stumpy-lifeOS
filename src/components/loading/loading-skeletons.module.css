@@ -89,7 +89,7 @@
   gap: 12px;
   margin-top: 24px;
   padding-top: 16px;
-  border-top: 1px solid var(--c-116-43-69-a011);
+  border-top: 1px solid var(--c-116-43-69-a011-ln);
 }
 
 .stat { display: grid; min-width: 0; gap: 8px; }
@@ -120,7 +120,7 @@
   align-items: center;
   margin-inline: auto;
   padding: 8px;
-  border: 1px solid var(--c-255-255-255-a075);
+  border: 1px solid var(--c-255-255-255-a075-ln);
   border-radius: 999px;
   background: linear-gradient(145deg, var(--c-255-255-255-a063), var(--c-255-255-255-a04));
   box-shadow: 0 15px 32px var(--c-64-32-46-a012-sh), inset 0 1px 0 var(--c-255-255-255-a092);
@@ -137,7 +137,7 @@
   min-width: 0;
   gap: 12px;
   padding: 20px;
-  border: 1px solid var(--c-255-255-255-a077);
+  border: 1px solid var(--c-255-255-255-a077-ln);
   border-radius: 23px;
   background: linear-gradient(145deg, var(--c-255-255-255-a042), var(--c-255-255-255-a018)), var(--c-255-255-255-a014);
   box-shadow: inset 0 1px 0 var(--c-255-255-255-a084), 0 9px 22px var(--c-67-40-52-a0045-sh);
@@ -157,8 +157,8 @@
 .profileActionShort { width: 92px; height: 31px; border-radius: 10px; opacity: 0.7; }
 .profileActionShort { width: 62px; opacity: 0.48; }
 
-.quotaList { gap: 0; border-top: 1px solid var(--c-116-43-69-a013); }
-.quotaRow { display: grid; min-width: 0; gap: 12px; padding: 20px 0 16px; border-bottom: 1px solid var(--c-116-43-69-a013); }
+.quotaList { gap: 0; border-top: 1px solid var(--c-116-43-69-a013-ln); }
+.quotaRow { display: grid; min-width: 0; gap: 12px; padding: 20px 0 16px; border-bottom: 1px solid var(--c-116-43-69-a013-ln); }
 .quotaName { width: min(44%, 128px); height: 12px; }
 .quotaWindow { width: 76px; height: 8px; flex: 0 0 76px; opacity: 0.59; }
 .quotaValues { align-items: baseline; }
@@ -182,7 +182,7 @@
   box-shadow: 0 15px 36px var(--c-66-31-46-a0075-sh), inset 0 1px 0 var(--c-255-255-255-a088);
 }
 .todaySection { display: grid; gap: 16px; padding: 28px 24px; }
-.todaySection + .todaySection { border-top: 1px solid var(--c-116-43-69-a011); }
+.todaySection + .todaySection { border-top: 1px solid var(--c-116-43-69-a011-ln); }
 .sectionLink { width: 76px; height: 11px; opacity: 0.6; }
 .bigRow { display: flex; align-items: baseline; gap: 12px; margin-top: 8px; }
 .bigNumber { width: 56px; height: 52px; border-radius: 12px; }
@@ -211,7 +211,7 @@
   gap: 16px;
   min-height: 92px;
   padding: 18px 20px;
-  border: 1px solid var(--c-255-255-255-a077);
+  border: 1px solid var(--c-255-255-255-a077-ln);
   border-radius: 26px;
   background: linear-gradient(145deg, var(--c-255-255-255-a042), var(--c-255-255-255-a018)), var(--c-255-255-255-a014);
   box-shadow: inset 0 1px 0 var(--c-255-255-255-a084), 0 9px 22px var(--c-67-40-52-a0045-sh);

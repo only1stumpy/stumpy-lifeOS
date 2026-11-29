@@ -3,7 +3,7 @@
  * Switched by data-theme="dark" on <html> (see src/components/theme/theme.ts); light stays the approved reference.
  *
  * The accent stays burgundy in both themes. On dark, fills are a deeper burgundy with light text,
- * while text, links and icons use a lighter raspberry-burgundy that keeps contrast on the dark paper.
+ * while text, links and icons use a clean burgundy #9a3150 (contrast about 3:1 on the dark paper, agreed with the owner).
  */
 :root {
   /* Accent as a fill (buttons, selected chips, checks, progress): the same burgundy as the text accent in light */
@@ -26,11 +26,11 @@
   --ui-color-paper: #161014;
   --ui-color-ink: #f3e9ed;
   --ui-color-ink-soft: #b9a9b1;
-  --ui-color-accent: #cf5985;
-  --ui-color-accent-pressed: #e0759c;
-  --ui-color-accent-ring: #e688a8;
-  --ui-color-accent-tint: #cf598526;
-  --ui-color-accent-border: #cf598566;
+  --ui-color-accent: #9a3150;
+  --ui-color-accent-pressed: #b23a5e;
+  --ui-color-accent-ring: #b23a5e;
+  --ui-color-accent-tint: #9a315033;
+  --ui-color-accent-border: #9a315080;
   --ui-color-accent-fill: #8a2e4f;
   --ui-color-accent-fill-pressed: #75264a;
   --ui-color-on-accent: #fff1f5;
@@ -44,7 +44,7 @@
   --ui-color-control-border: #917f88;
   --ui-color-secondary-fill: #ffffff14;
 
-  --ui-focus-color: #e688a8;
+  --ui-focus-color: #f0d9df;
   --ui-focus-halo: 0 0 0 6px #161014;
 
   --ui-shadow-button: 0 2px 8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
@@ -54,11 +54,11 @@
   --ui-glass-rim: rgba(255, 255, 255, 0.16);
   --ui-glass-rim-top: rgba(255, 255, 255, 0.3);
 
-  --slice-0: #cf5985;
-  --slice-1: #a8456b;
-  --slice-2: #8a2e4f;
-  --slice-3: #cfa862;
-  --slice-4: #a28a5b;
+  --slice-0: #9a3150;
+  --slice-1: #7b2a44;
+  --slice-2: #b8586f;
+  --slice-3: #a28a5b;
+  --slice-4: #cfb27a;
   --slice-5: #75685d;
-  --guide-soft: #b8708a;
+  --guide-soft: #8f4560;
 }

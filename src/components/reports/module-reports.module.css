@@ -16,7 +16,7 @@
   isolation: isolate;
   overflow: hidden;
   padding: 24px;
-  border: 1px solid var(--c-255-255-255-a068);
+  border: 1px solid var(--c-255-255-255-a068-ln);
   border-radius: 27px;
   background:
     radial-gradient(ellipse at 18% 0%, var(--c-255-255-255-a02), transparent 43%),
@@ -98,7 +98,7 @@
 .calendar {
   margin: 4px 0 20px;
   padding: 16px 12px 12px;
-  border: 1px solid var(--c-255-255-255-a072);
+  border: 1px solid var(--c-255-255-255-a072-ln);
   border-radius: 21px;
   background: var(--c-255-255-255-a008);
   box-shadow: inset 0 1px 0 var(--c-255-255-255-a056);
@@ -196,7 +196,7 @@
 .selectedDay {
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 1px solid var(--c-96-45-62-a013);
+  border-top: 1px solid var(--c-96-45-62-a013-ln);
 }
 
 .selectedDayHeading {
@@ -240,7 +240,7 @@
   gap: 8px;
   min-width: 0;
   padding: 12px;
-  border: 1px solid var(--c-255-255-255-a062);
+  border: 1px solid var(--c-255-255-255-a062-ln);
   border-radius: 13px;
   background: var(--c-255-255-255-a01);
 }
@@ -267,7 +267,7 @@
   display: inline-flex;
   gap: 4px;
   padding: 4px;
-  border: 1px solid var(--c-255-255-255-a078);
+  border: 1px solid var(--c-255-255-255-a078-ln);
   border-radius: 999px;
   background: var(--c-255-255-255-a031);
   box-shadow: inset 0 1px 0 var(--c-255-255-255-a06);
@@ -275,7 +275,7 @@
 
 .calendarDay:focus-visible,
 .tableDetails summary:focus-visible {
-  outline: 2px solid var(--c-742b45);
+  outline: 2px solid var(--c-742b45-ln);
   outline-offset: 3px;
 }
 
@@ -356,7 +356,7 @@
 
 .tableDetails {
   margin-top: 12px;
-  border-top: 1px solid var(--c-96-45-62-a013);
+  border-top: 1px solid var(--c-96-45-62-a013-ln);
   color: var(--c-5f5056-fg);
   font-size: 13px;
 }
@@ -392,7 +392,7 @@
 .tableScroll td {
   min-width: 92px;
   padding: 8px 8px 8px 0;
-  border-bottom: 1px solid var(--c-96-45-62-a01);
+  border-bottom: 1px solid var(--c-96-45-62-a01-ln);
   vertical-align: top;
 }
 
@@ -512,7 +512,7 @@
 .purchaseGroup + .purchaseGroup {
   margin-top: 20px;
   padding-top: 20px;
-  border-top: 1px solid var(--c-96-45-62-a013);
+  border-top: 1px solid var(--c-96-45-62-a013-ln);
 }
 
 .purchaseGroup h3 {
@@ -526,7 +526,7 @@
 .purchaseList li {
   align-items: flex-start;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--c-96-45-62-a01);
+  border-bottom: 1px solid var(--c-96-45-62-a01-ln);
   font-size: 13px;
 }
 
@@ -564,7 +564,7 @@
   align-items: flex-start;
   justify-content: flex-start;
   padding: 12px 0;
-  border-top: 1px solid var(--c-96-45-62-a011);
+  border-top: 1px solid var(--c-96-45-62-a011-ln);
 }
 
 .sessionDate {
@@ -647,7 +647,7 @@
 
 @media (prefers-reduced-transparency: reduce) {
   .reportSurface {
-    border-color: var(--c-96-45-62-a022);
+    border-color: var(--c-96-45-62-a022-ln);
     background: var(--c-249-244-241-a096);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -663,7 +663,7 @@
 
 @media (prefers-contrast: more) {
   .reportSurface {
-    border-color: var(--c-53-39-44-a058);
+    border-color: var(--c-53-39-44-a058-ln);
     background: var(--c-249-244-241-a098);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -683,7 +683,7 @@
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .reportSurface {
-    border-color: var(--c-96-45-62-a022);
+    border-color: var(--c-96-45-62-a022-ln);
     background:
       radial-gradient(ellipse at 100% 88%, var(--report-accent-soft), transparent 56%),
       var(--c-249-244-241-a092);
@@ -692,7 +692,7 @@
 
 /* Light mode: the same opaque fallbacks as for reduced transparency (blur itself is switched off in globals.css). */
 :global(:root[data-lifeos-light="1"]) .reportSurface {
-  border-color: var(--c-96-45-62-a022);
+  border-color: var(--c-96-45-62-a022-ln);
   background: var(--c-249-244-241-a096);
 }
 

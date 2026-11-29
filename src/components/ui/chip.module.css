@@ -24,7 +24,7 @@
 }
 
 .root[data-variant="success"] {
-  border-color: var(--c-61-107-79-a0251);
+  border-color: var(--c-61-107-79-a0251-ln);
   background: var(--c-61-107-79-a0078);
   color: var(--ui-color-success);
 }

@@ -167,7 +167,7 @@
   min-width: 0;
   overflow: hidden;
   padding: 22px 20px;
-  border: 1px solid var(--c-255-255-255-a068);
+  border: 1px solid var(--c-255-255-255-a068-ln);
   border-radius: 28px;
   background:
     radial-gradient(ellipse at 16% 0%, var(--c-255-255-255-a042), transparent 46%),
@@ -642,7 +642,7 @@
 
 @media (prefers-contrast: more) {
   .periodNav {
-    border-color: var(--c-6a4655);
+    border-color: var(--c-6a4655-ln);
     background: var(--c-fffdfa);
   }
 

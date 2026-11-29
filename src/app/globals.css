@@ -114,7 +114,7 @@ button:disabled {
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
-  border: 1px solid var(--c-ffffff);
+  border: 1px solid var(--c-ffffff-ln);
   border-radius: 30px 30px 0 0;
   padding: clamp(24px, 5vw, 36px);
   padding-bottom: calc(clamp(24px, 5vw, 36px) + var(--lifeos-inset-bottom));
@@ -188,7 +188,7 @@ button:disabled {
 .editor hr {
   margin: 32px 0;
   border: 0;
-  border-top: 1px solid var(--c-116-43-69-a0125);
+  border-top: 1px solid var(--c-116-43-69-a0125-ln);
 }
 
 .editor ol {
@@ -204,7 +204,7 @@ button:disabled {
 
 /* Opaque ring with a light halo: readable on glass, paper and the dark backdrop. */
 *:focus-visible {
-  outline: 3px solid var(--c-5b2439);
+  outline: 3px solid var(--c-5b2439-ln);
   outline-offset: 3px;
   box-shadow: 0 0 0 6px var(--c-ffffff);
 }
@@ -238,7 +238,7 @@ button:disabled {
 
 @media (prefers-contrast: more) {
   .editor {
-    border-color: var(--c-5b2439);
+    border-color: var(--c-5b2439-ln);
     background: var(--c-ffffff);
     color: var(--c-21181c-fg);
   }
