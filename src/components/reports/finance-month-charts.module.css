@@ -11,9 +11,13 @@
 }
 
 .monthTitle {
+  display: block;
   font-size: 16px;
   font-weight: 600;
-  text-transform: capitalize;
+}
+
+.monthTitle::first-letter {
+  text-transform: uppercase;
 }
 
 .donutWrap {
