@@ -60,8 +60,8 @@
 }
 
 .card:has(.input:checked) .mark {
-  border-color: var(--ui-color-accent);
-  background: var(--ui-color-accent);
+  border-color: var(--ui-color-accent-fill);
+  background: var(--ui-color-accent-fill);
   color: var(--ui-color-on-accent);
 }
 

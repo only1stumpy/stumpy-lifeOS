@@ -33,7 +33,7 @@
 }
 
 .donutTrack {
-  stroke: rgba(116, 43, 69, 0.08);
+  stroke: var(--c-116-43-69-a008-fg);
 }
 
 .donutCenter {
@@ -141,11 +141,11 @@
 }
 
 .barIncome {
-  background: #8a6d3b;
+  background: var(--c-8a6d3b);
 }
 
 .barExpense {
-  background: #742b45;
+  background: var(--c-742b45);
 }
 
 .barLegend {

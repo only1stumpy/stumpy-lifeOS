@@ -24,8 +24,8 @@
 }
 
 .root[data-variant="success"] {
-  border-color: #3d6b4f40;
-  background: #3d6b4f14;
+  border-color: var(--c-61-107-79-a0251);
+  background: var(--c-61-107-79-a0078);
   color: var(--ui-color-success);
 }
 
@@ -50,8 +50,8 @@ button.root[data-size="lg"] {
 }
 
 button.root[aria-pressed="true"] {
-  border-color: var(--ui-color-accent);
-  background: var(--ui-color-accent);
+  border-color: var(--ui-color-accent-fill);
+  background: var(--ui-color-accent-fill);
   color: var(--ui-color-on-accent);
 }
 

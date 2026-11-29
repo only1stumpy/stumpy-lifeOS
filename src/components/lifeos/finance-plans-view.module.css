@@ -1,8 +1,8 @@
 .plansView {
-  --plans-ink: var(--ink, #35272c);
-  --plans-muted: var(--muted, #6f6067);
-  --plans-line: var(--line, rgba(96, 45, 62, 0.15));
-  --plans-wine: var(--wine, #742b45);
+  --plans-ink: var(--ink, var(--c-35272c-fg));
+  --plans-muted: var(--muted, var(--c-6f6067-fg));
+  --plans-line: var(--line, var(--c-96-45-62-a015));
+  --plans-wine: var(--wine, var(--c-742b45-fg));
   display: grid;
   min-width: 0;
   gap: 24px;
@@ -75,7 +75,7 @@
 
 .totalLine strong {
   margin-left: 4px;
-  color: #754a38;
+  color: var(--c-754a38-fg);
   font-family: "Medeo Mono", "SFMono-Regular", Consolas, monospace;
   font-size: 13px;
   font-weight: 560;
@@ -117,7 +117,7 @@
 
 .planAmount {
   flex: 0 0 auto;
-  color: #754a38;
+  color: var(--c-754a38-fg);
   font-family: "Medeo Mono", "SFMono-Regular", Consolas, monospace;
   font-size: 13px;
   font-weight: 540;
@@ -188,10 +188,10 @@
   .eyebrow,
   .subtotal,
   .emptyState p {
-    color: #55454d;
+    color: var(--c-55454d-fg);
   }
 
 .planRow {
-    border-color: rgba(69, 42, 54, 0.36);
+    border-color: var(--c-69-42-54-a036);
   }
 }

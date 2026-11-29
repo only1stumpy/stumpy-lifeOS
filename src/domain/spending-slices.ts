@@ -1,5 +1,5 @@
-/** Burgundy accent first, then warm neutrals: no rainbow, categories are told apart by the legend text too. */
-export const SLICE_COLORS = ["#742b45", "#a1546d", "#c58a9c", "#8a6d3b", "#b9a27a", "#d8cdbd"] as const;
+/** CSS variables, defined for both themes in src/components/ui/theme-dark.css. */
+export const SLICE_COLORS = ["var(--slice-0)", "var(--slice-1)", "var(--slice-2)", "var(--slice-3)", "var(--slice-4)", "var(--slice-5)"] as const;
 const MAX_SLICES = 5;
 
 export type SpendingSlice = { name: string; amountMinor: number; color: string; share: number };

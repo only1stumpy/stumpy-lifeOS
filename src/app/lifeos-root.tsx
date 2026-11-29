@@ -25,6 +25,7 @@ import { SettingsMenu, SettingsSubpage, type SettingsPage } from "@/components/s
 import { MotionProvider, motionDuration, motionEase, useMotionVariants } from "@/components/motion/motion-system";
 import type { LifeOSAction, WorkoutDay } from "@/domain/types";
 import { APP_VERSION, releasesSince } from "@/domain/release";
+import { currentPaperColor } from "@/components/theme/theme";
 
 type LifeOSRootProps = { configured: boolean };
 type RootStatus = "checking" | "outside" | "setup" | "loading" | "ready" | "error";
@@ -307,9 +308,9 @@ function LifeOSRoot({ configured }: LifeOSRootProps) {
         } else {
           webApp.expand();
         }
-        webApp.setHeaderColor?.("#f6f2ec");
-        webApp.setBackgroundColor?.("#f6f2ec");
-        webApp.setBottomBarColor?.("#f6f2ec");
+        webApp.setHeaderColor?.(currentPaperColor());
+        webApp.setBackgroundColor?.(currentPaperColor());
+        webApp.setBottomBarColor?.(currentPaperColor());
       } catch {
         // Telegram presentation methods vary by client version; auth remains server-verified.
       }

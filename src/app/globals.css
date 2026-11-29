@@ -30,8 +30,8 @@
   --motion-ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
   color-scheme: light;
   font-family: "Medeo Sans", sans-serif;
-  color: #35272c;
-  background: #f6f2ec;
+  color: var(--c-35272c-fg);
+  background: var(--c-f6f2ec);
   font-optical-sizing: auto;
 }
 
@@ -41,7 +41,7 @@
 
 html,
 body {
-  background: #f6f2ec;
+  background: var(--c-f6f2ec);
   overflow-x: clip;
   overscroll-behavior-x: none;
 }
@@ -81,8 +81,8 @@ button:disabled {
   max-width: 42rem;
   margin: 0 auto;
   padding: 12px 24px;
-  background: #f1e9eb;
-  color: #742b45;
+  background: var(--c-f1e9eb);
+  color: var(--c-742b45-fg);
   font-size: 0.85rem;
   line-height: 1.5;
 }
@@ -114,13 +114,13 @@ button:disabled {
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
-  border: 1px solid #fff;
+  border: 1px solid var(--c-ffffff);
   border-radius: 30px 30px 0 0;
   padding: clamp(24px, 5vw, 36px);
   padding-bottom: calc(clamp(24px, 5vw, 36px) + var(--lifeos-inset-bottom));
-  background: rgba(249, 244, 241, 0.95);
-  color: #35272c;
-  box-shadow: 0 -10px 60px #742b4520;
+  background: var(--c-249-244-241-a095);
+  color: var(--c-35272c-fg);
+  box-shadow: 0 -10px 60px var(--c-116-43-69-a0125-sh);
   backdrop-filter: blur(18px);
   scroll-padding-block: 24px;
 }
@@ -131,7 +131,7 @@ button:disabled {
 }
 
 .editor::backdrop {
-  background: #35272c40;
+  background: var(--c-53-39-44-a0251);
   backdrop-filter: blur(3px);
 }
 
@@ -150,7 +150,7 @@ button:disabled {
 
 .editor-header small {
   display: block;
-  color: #76666d;
+  color: var(--c-76666d-fg);
   line-height: 1.4;
 }
 
@@ -175,20 +175,20 @@ button:disabled {
 }
 
 .editor .error {
-  color: #852c32;
+  color: var(--c-852c32-fg);
   font-size: 0.95rem;
   line-height: 1.5;
 }
 
 .editor small {
-  color: #76666d;
+  color: var(--c-76666d-fg);
   line-height: 1.55;
 }
 
 .editor hr {
   margin: 32px 0;
   border: 0;
-  border-top: 1px solid #742b4520;
+  border-top: 1px solid var(--c-116-43-69-a0125);
 }
 
 .editor ol {
@@ -204,9 +204,9 @@ button:disabled {
 
 /* Opaque ring with a light halo: readable on glass, paper and the dark backdrop. */
 *:focus-visible {
-  outline: 3px solid #5b2439;
+  outline: 3px solid var(--c-5b2439);
   outline-offset: 3px;
-  box-shadow: 0 0 0 6px #fff;
+  box-shadow: 0 0 0 6px var(--c-ffffff);
 }
 
 @media (max-width: 360px) {
@@ -231,16 +231,16 @@ button:disabled {
 
 @media (prefers-reduced-transparency: reduce) {
   .editor {
-    background: #f9f4f1;
+    background: var(--c-f9f4f1);
     backdrop-filter: none;
   }
 }
 
 @media (prefers-contrast: more) {
   .editor {
-    border-color: #5b2439;
-    background: #fff;
-    color: #21181c;
+    border-color: var(--c-5b2439);
+    background: var(--c-ffffff);
+    color: var(--c-21181c-fg);
   }
 }
 
@@ -254,13 +254,13 @@ button:disabled {
   max-width: min(420px, calc(100vw - 32px));
   padding: 16px 26px;
   border-radius: 18px;
-  background: rgba(53, 39, 44, 0.94);
-  color: #fffaf9;
+  background: var(--c-53-39-44-a094);
+  color: var(--c-fffaf9-fg);
   font-size: 18px;
   font-weight: 600;
   line-height: 1.35;
   text-align: center;
-  box-shadow: 0 10px 28px rgba(53, 39, 44, 0.28);
+  box-shadow: 0 10px 28px var(--c-53-39-44-a028-sh);
   animation: lifeos-toast-in 0.2s ease-out;
 }
 
@@ -283,5 +283,5 @@ button:disabled {
 }
 
 :root[data-lifeos-light="1"] .editor {
-  background: #f9f4f1;
+  background: var(--c-f9f4f1);
 }

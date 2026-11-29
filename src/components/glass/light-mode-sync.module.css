@@ -9,11 +9,11 @@
   gap: 12px;
   width: min(calc(100% - 32px), 28rem);
   padding: 12px 14px 12px 18px;
-  border: 1px solid rgba(96, 45, 62, 0.22);
+  border: 1px solid var(--c-96-45-62-a022);
   border-radius: 20px;
-  background: #f9f4f1;
-  box-shadow: 0 10px 30px rgba(45, 32, 39, 0.18);
-  color: #35272c;
+  background: var(--c-f9f4f1);
+  box-shadow: 0 10px 30px var(--c-45-32-39-a018-sh);
+  color: var(--c-35272c-fg);
   font-size: 0.9rem;
   line-height: 1.35;
 }

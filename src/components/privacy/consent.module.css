@@ -5,8 +5,8 @@
   min-height: 100svh;
   box-sizing: border-box;
   padding: calc(32px + var(--lifeos-inset-top)) 24px calc(32px + var(--lifeos-inset-bottom));
-  color: #35272c;
-  background: #f6f2ec;
+  color: var(--c-35272c-fg);
+  background: var(--c-f6f2ec);
 }
 
 .title {
@@ -30,7 +30,7 @@
 
 .error {
   margin: 0;
-  color: #a3261f;
+  color: var(--c-a3261f-fg);
   font-size: 0.95rem;
 }
 
@@ -39,5 +39,5 @@
   gap: 16px;
   margin-top: 12px;
   padding-top: 16px;
-  border-top: 1px solid rgba(53, 39, 44, 0.15);
+  border-top: 1px solid var(--c-53-39-44-a015);
 }
