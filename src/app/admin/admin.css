@@ -1,17 +1,56 @@
-.admin { padding: calc(16px + var(--lifeos-inset-top)) 16px calc(32px + var(--lifeos-inset-bottom)); max-width: 720px; margin: 0 auto; color: #35272c; }
+/* The admin panel follows the app theme (data-theme on <html>, see src/components/theme/theme.ts); colours are the --adm-* roles below. */
+.admin {
+  --adm-ink: #35272c;
+  --adm-title: #7a1f3d;
+  --adm-muted: #8a7a7e;
+  --adm-soft: #6b5a5f;
+  --adm-panel: rgba(255, 255, 255, 0.7);
+  --adm-border: rgba(122, 31, 61, 0.12);
+  --adm-rule: rgba(122, 31, 61, 0.06);
+  --adm-line: rgba(122, 31, 61, 0.25);
+  --adm-bad: #b3261e;
+  --adm-good: #1b6e3c;
+  --adm-s0: #7a1f3d;
+  --adm-s1: #d08aa0;
+  --adm-s2: #8a7a7e;
+  --adm-up: #1b6e3c;
+  --adm-degraded: #c9871f;
+  --adm-down: #b3261e;
+  --adm-unknown: rgba(138, 122, 126, 0.3);
+}
+:root[data-theme="dark"] .admin {
+  --adm-ink: #f3e9ed;
+  --adm-title: #e5646d;
+  --adm-muted: #b3a4aa;
+  --adm-soft: #d2c6cc;
+  --adm-panel: rgba(255, 255, 255, 0.07);
+  --adm-border: rgba(255, 255, 255, 0.14);
+  --adm-rule: rgba(255, 255, 255, 0.08);
+  --adm-line: rgba(255, 255, 255, 0.25);
+  --adm-bad: #ff8f86;
+  --adm-good: #85cba0;
+  --adm-s0: #d54d58;
+  --adm-s1: #e8b3bd;
+  --adm-s2: #8f8187;
+  --adm-up: #4ea374;
+  --adm-degraded: #d9a441;
+  --adm-down: #e5646d;
+  --adm-unknown: rgba(255, 255, 255, 0.16);
+}
+.admin { padding: calc(16px + var(--lifeos-inset-top)) 16px calc(32px + var(--lifeos-inset-bottom)); max-width: 720px; margin: 0 auto; color: var(--adm-ink); }
 .admin h1 { font-size: 22px; margin: 0 0 4px; }
-.admin h2 { font-size: 15px; margin: 24px 0 8px; color: #7a1f3d; }
-.admin .muted { color: #8a7a7e; font-size: 13px; }
-.admin .panel { background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(122, 31, 61, 0.12); border-radius: 18px; padding: 12px 14px; }
-.admin .row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 14px; border-bottom: 1px solid rgba(122, 31, 61, 0.06); }
+.admin h2 { font-size: 15px; margin: 24px 0 8px; color: var(--adm-title); }
+.admin .muted { color: var(--adm-muted); font-size: 13px; }
+.admin .panel { background: var(--adm-panel); border: 1px solid var(--adm-border); border-radius: 18px; padding: 12px 14px; }
+.admin .row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 14px; border-bottom: 1px solid var(--adm-rule); }
 .admin .row:last-child { border-bottom: 0; }
 .admin .big { font-family: "Medeo Mono", monospace; font-size: 20px; }
-.admin .bad { color: #b3261e; }
-.admin .good { color: #1b6e3c; }
+.admin .bad { color: var(--adm-bad); }
+.admin .good { color: var(--adm-good); }
 .admin .panel > button { margin: 8px 8px 0 0; }
-.admin .chart { margin: 0 0 12px; background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(122, 31, 61, 0.12); border-radius: 18px; padding: 12px 14px; }
+.admin .chart { margin: 0 0 12px; background: var(--adm-panel); border: 1px solid var(--adm-border); border-radius: 18px; padding: 12px 14px; }
 .admin .chart figcaption { font-size: 13px; margin-bottom: 8px; }
 .admin .chart svg { display: block; width: 100%; height: auto; max-height: 120px; }
-.admin .chart-axis { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: 11px; color: #8a7a7e; }
-.admin .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 12px; color: #6b5a5f; }
+.admin .chart-axis { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: 11px; color: var(--adm-muted); }
+.admin .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 12px; color: var(--adm-soft); }
 .admin .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
