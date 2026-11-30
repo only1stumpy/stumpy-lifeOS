@@ -2,7 +2,7 @@ import type { AdminCharts, Chart } from "@/server/admin/charts";
 import type { HourState, UptimeSummary } from "@/server/admin/uptime";
 
 /** Series colours: burgundy first, then distinguishable tones; the legend always names them, colour is never the only carrier. */
-const COLORS = ["#7a1f3d", "#d08aa0", "#8a7a7e"];
+const COLORS = ["var(--adm-s0)", "var(--adm-s1)", "var(--adm-s2)"];
 const STATE_NAMES: Record<HourState, string> = { up: "работал", degraded: "с ошибками cron", down: "пропуск", unknown: "нет данных" };
 
 const W = 320;
@@ -21,7 +21,7 @@ export function BarChart({ title, chart, unit }: { title: string; chart: Chart; 
     <figure className="chart">
       <figcaption>{title}</figcaption>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} preserveAspectRatio="none">
-        <line x1="0" x2={W} y1={H - 0.5} y2={H - 0.5} stroke="rgba(122,31,61,0.25)" />
+        <line x1="0" x2={W} y1={H - 0.5} y2={H - 0.5} style={{ stroke: "var(--adm-line)" }} />
         {chart.labels.map((name, index) => {
           let y = H;
           return (
@@ -31,7 +31,7 @@ export function BarChart({ title, chart, unit }: { title: string; chart: Chart; 
                 if (value === 0) return null;
                 const height = (value / max) * (H - 4);
                 y -= height;
-                return <rect key={series.key} x={index * step + step * 0.15} y={y} width={step * 0.7} height={height} fill={COLORS[seriesIndex % COLORS.length]}><title>{`${name} · ${series.name}: ${value}`}</title></rect>;
+                return <rect key={series.key} x={index * step + step * 0.15} y={y} width={step * 0.7} height={height} style={{ fill: COLORS[seriesIndex % COLORS.length] }}><title>{`${name} · ${series.name}: ${value}`}</title></rect>;
               })}
             </g>
           );
@@ -43,7 +43,7 @@ export function BarChart({ title, chart, unit }: { title: string; chart: Chart; 
   );
 }
 
-const CELL_FILL: Record<HourState, string> = { up: "#1b6e3c", degraded: "#c9871f", down: "#b3261e", unknown: "rgba(138,122,126,0.3)" };
+const CELL_FILL: Record<HourState, string> = { up: "var(--adm-up)", degraded: "var(--adm-degraded)", down: "var(--adm-down)", unknown: "var(--adm-unknown)" };
 
 /** Strip of hourly cells (7 days) and a second one with daily shares (90 days). */
 export function UptimeView({ uptime }: { uptime: UptimeSummary }) {
@@ -62,7 +62,7 @@ export function UptimeView({ uptime }: { uptime: UptimeSummary }) {
       <figure className="chart">
         <figcaption>Последние 7 дней по часам</figcaption>
         <svg viewBox={`0 0 ${W} 24`} role="img" aria-label={`Аптайм по часам за 7 дней: ${uptime.hours.filter((s) => s === "up").length} часов работал, ${uptime.missedHours7d} пропусков, ${uptime.degradedHours7d} с ошибками.`} preserveAspectRatio="none">
-          {uptime.hours.map((state, index) => <rect key={index} x={index * cell(168)} y="0" width={cell(168) * 0.8} height="24" fill={CELL_FILL[state]}><title>{STATE_NAMES[state]}</title></rect>)}
+          {uptime.hours.map((state, index) => <rect key={index} x={index * cell(168)} y="0" width={cell(168) * 0.8} height="24" style={{ fill: CELL_FILL[state] }}><title>{STATE_NAMES[state]}</title></rect>)}
         </svg>
         <div className="chart-axis" aria-hidden="true"><span>7 дней назад</span><span>сейчас</span></div>
       </figure>
@@ -71,7 +71,7 @@ export function UptimeView({ uptime }: { uptime: UptimeSummary }) {
         <svg viewBox={`0 0 ${W} 24`} role="img" aria-label={`Аптайм по суткам за 90 дней; за 90 дней ${show(uptime.quarter)}.`} preserveAspectRatio="none">
           {uptime.days.map((day, index) => {
             const fill = day.percent === null ? CELL_FILL.unknown : day.percent >= 99 ? CELL_FILL.up : day.percent >= 90 ? CELL_FILL.degraded : CELL_FILL.down;
-            return <rect key={day.date} x={index * cell(90)} y="0" width={cell(90) * 0.8} height="24" fill={fill}><title>{`${day.date}: ${show(day.percent)}`}</title></rect>;
+            return <rect key={day.date} x={index * cell(90)} y="0" width={cell(90) * 0.8} height="24" style={{ fill }}><title>{`${day.date}: ${show(day.percent)}`}</title></rect>;
           })}
         </svg>
         <ul className="legend">
